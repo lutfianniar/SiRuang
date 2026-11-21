@@ -1,0 +1,12 @@
+JENIS;KODE;NAMA;KAPASITAS;ATRIBUT_KHUSUS
+KELAS;B4-10;Ruang Kelas B4-10;40;true
+KELAS;B4-11;Ruang Kelas B4-11;40;true
+KELAS;B4-12;Ruang Kelas B4-12;40;true
+KELAS;Pasca 1301;Ruang Kelas Pasca 1301;40;true
+KELAS;Pasca 1302;Ruang Kelas Pasca 1302;40;true
+KELAS;Pasca 1304;Ruang Kelas Pasca 1304;40;true
+KELAS;Pasca 1312;Ruang Kelas Pasca 1312;40;true
+LAB;B.4.04;Lab. Dasar Informatika 1;40;PC Standar Lab
+LAB;B.4.05;Lab. Dasar Informatika 2;40;PC Standar Lab
+LAB;UPT TIK Lt 3;Lab. UPT TIK Lantai 3;40;PC Standar Lab
+LAB;UPT TIK Lt 4;Lab. UPT TIK Lantai 4;40;PC Standar Lab

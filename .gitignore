@@ -1,0 +1,24 @@
+# Java compiled files
+*.class
+
+# Compiled output
+bin/
+out/
+build/
+target/
+
+# VS Code local settings
+.vscode/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# Log and temporary files
+*.log
+*.tmp
