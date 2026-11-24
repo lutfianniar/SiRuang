@@ -1,25 +1,26 @@
-ID;NAMA;PASSWORD;PERAN
-ADM01;Staf Sarpras FATISDA;admin123;ADMIN
-DSN01;Prof. Drs. Bambang Harjito M.App.Sc., Ph.D;dosen123;DOSEN
-DSN02;Dr. Wiranto M.Kom., M.Cs;dosen123;DOSEN
-DSN03;Dr. Umi Salamah S.Si., M.Kom;dosen123;DOSEN
-DSN04;Prof. Dr. Wiharto S.T., M.Kom;dosen123;DOSEN
-DSN05;Ir. Hasan Dwi Cahyono S.Kom., M.Kom.;dosen123;DOSEN
-DSN06;Esti Suryani S.Si., M.Kom;dosen123;DOSEN
-DSN07;Dr. Wisnu Widiarto S.Si., M.T.;dosen123;DOSEN
-DSN08;Brilyan Hendrasuryawan S.Kom., M.T.I.;dosen123;DOSEN
-DSN09;Haryono Setiadi ST., M.Eng;dosen123;DOSEN
-DSN10;Shaifudin Zuhdi M.Cs.;dosen123;DOSEN
-DSN11;Herdito Ibnu Dewangkoro M.Kom.;dosen123;DOSEN
-DSN12;Ery Permana Yudha S.Kom., M.Kom.;dosen123;DOSEN
-DSN13;Arif Rohmadi S.Kom., M.Cs.;dosen123;DOSEN
-DSN14;Akhmad Syaifuddin S.Si., M.Cs.;dosen123;DOSEN
-DSN15;Ardhi Wijayanto S.Kom., M.Cs;dosen123;DOSEN
-DSN16;Heri Prasetyo S.Kom, M.Sc.Eng., Ph.D.;dosen123;DOSEN
-DSN17;Dr. Afrizal Doewes S.Kom., M.Sc.;dosen123;DOSEN
-DSN18;Ristu Saptono S.Si., M.T., Ph.D;dosen123;DOSEN
-DSN19;Rini Anggrainingsih S.T., M.T., Ph.D;dosen123;DOSEN
-TEAM_TEACHING;Team Teaching;dosen123;DOSEN
-MHS01;PJ Kelas Informatika;mhs123;MAHASISWA
-MHS02;Ketua HIMA Informatika;mhs123;MAHASISWA
-MHS03;Ketua BEM FATISDA;mhs123;MAHASISWA
+ID;NAMA;PASSWORD;PERAN;PRODI
+ADM01;Staf Sarpras FATISDA;admin123;ADMIN;Fakultas
+DSN01;Prof. Drs. Bambang Harjito M.App.Sc., Ph.D;dosen123;DOSEN;Informatika
+DSN02;Dr. Wiranto M.Kom., M.Cs;dosen123;DOSEN;Informatika
+DSN03;Dr. Umi Salamah S.Si., M.Kom;dosen123;DOSEN;Informatika
+DSN04;Prof. Dr. Wiharto S.T., M.Kom;dosen123;DOSEN;Informatika
+DSN05;Ir. Hasan Dwi Cahyono S.Kom., M.Kom.;dosen123;DOSEN;Informatika
+DSN06;Esti Suryani S.Si., M.Kom;dosen123;DOSEN;Informatika
+DSN07;Dr. Wisnu Widiarto S.Si., M.T.;dosen123;DOSEN;Informatika
+DSN08;Brilyan Hendrasuryawan S.Kom., M.T.I.;dosen123;DOSEN;Informatika
+DSN09;Haryono Setiadi ST., M.Eng;dosen123;DOSEN;Informatika
+DSN10;Shaifudin Zuhdi M.Cs.;dosen123;DOSEN;Informatika
+DSN11;Herdito Ibnu Dewangkoro M.Kom.;dosen123;DOSEN;Informatika
+DSN12;Ery Permana Yudha S.Kom., M.Kom.;dosen123;DOSEN;Informatika
+DSN13;Arif Rohmadi S.Kom., M.Cs.;dosen123;DOSEN;Informatika
+DSN14;Akhmad Syaifuddin S.Si., M.Cs.;dosen123;DOSEN;Informatika
+DSN15;Ardhi Wijayanto S.Kom., M.Cs;dosen123;DOSEN;Informatika
+DSN16;Heri Prasetyo S.Kom, M.Sc.Eng., Ph.D.;dosen123;DOSEN;Informatika
+DSN17;Dr. Afrizal Doewes S.Kom., M.Sc.;dosen123;DOSEN;Informatika
+DSN18;Ristu Saptono S.Si., M.T., Ph.D;dosen123;DOSEN;Informatika
+DSN19;Rini Anggrainingsih S.T., M.T., Ph.D;dosen123;DOSEN;Informatika
+TEAM_TEACHING;Team Teaching;dosen123;DOSEN;Informatika
+MHS01;PJ Kelas Informatika;mhs123;MAHASISWA;Informatika
+MHS02;Ketua HIMA Informatika;mhs123;MAHASISWA;Informatika
+MHS03;Ketua BEM FATISDA;mhs123;MAHASISWA;Informatika
+DSN_SD01;Dosen Sains Data;dosen123;DOSEN;Sains Data

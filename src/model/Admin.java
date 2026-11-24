@@ -3,8 +3,8 @@ package model;
 /** Admin/staf sarpras: maksimal 12 jam per peminjaman, pengajuan langsung "Terjadwal". */
 public class Admin extends Pengguna {
 
-    public Admin(String idPengguna, String nama, String password) {
-        super(idPengguna, nama, password);
+    public Admin(String idPengguna, String nama, String password, String prodi) {
+        super(idPengguna, nama, password, prodi);
     }
 
     @Override

@@ -6,8 +6,8 @@ package model;
  */
 public class Mahasiswa extends Pengguna {
 
-    public Mahasiswa(String idPengguna, String nama, String password) {
-        super(idPengguna, nama, password);
+    public Mahasiswa(String idPengguna, String nama, String password, String prodi) {
+        super(idPengguna, nama, password, prodi);
     }
 
     @Override

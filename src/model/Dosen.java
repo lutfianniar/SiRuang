@@ -3,8 +3,8 @@ package model;
 /** Dosen: maksimal 12 jam per peminjaman, pengajuan langsung "Terjadwal". */
 public class Dosen extends Pengguna {
 
-    public Dosen(String idPengguna, String nama, String password) {
-        super(idPengguna, nama, password);
+    public Dosen(String idPengguna, String nama, String password, String prodi) {
+        super(idPengguna, nama, password, prodi);
     }
 
     @Override

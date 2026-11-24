@@ -42,10 +42,15 @@ import java.util.Map;
  * Folder dibuat otomatis bila belum ada. Berkas:
  * <ul>
  *   <li>{@code ruangan.csv}      : JENIS;KODE;NAMA;KAPASITAS;ATRIBUT_KHUSUS</li>
- *   <li>{@code users.csv}        : ID;NAMA;PASSWORD;PERAN</li>
- *   <li>{@code jadwal_tetap.csv} : HARI;JAM_MULAI;JAM_SELESAI;KODE_RUANG;ID_DOSEN;MATA_KULIAH;SEMESTER;KELAS;IS_PRAKTIKUM</li>
- *   <li>{@code jadwal.csv}       : hasil generate jadwal tetap + pengajuan insidental</li>
+ *   <li>{@code users.csv}        : ID;NAMA;PASSWORD;PERAN;PRODI (PASSWORD = hash SHA-256 hex)</li>
+ *   <li>{@code jadwal_tetap.csv} : PRODI;HARI;JAM_MULAI;JAM_SELESAI;KODE_RUANG;ID_DOSEN;MATA_KULIAH;SEMESTER;KELAS;IS_PRAKTIKUM
+ *       (format lama 9 kolom tanpa PRODI tetap terbaca)</li>
+ *   <li>{@code jadwal.csv}       : hasil generate jadwal tetap + pengajuan insidental
+ *       (kolom ke-17 PRODI; file lama 16 kolom tetap terbaca)</li>
  * </ul>
+ *
+ * <p>Semua kolom teks yang ditulis melewati {@link #sanitizeCsv(String)} agar
+ * titik koma dan baris baru tidak merusak struktur CSV.
  *
  * <p>Baris yang rusak tidak menghentikan pemuatan: baris itu dilewati dan
  * peringatannya ditulis ke {@code System.err}.
@@ -61,18 +66,21 @@ public class FileHandler {
     public static final LocalDate TANGGAL_BATAS_SEMESTER = LocalDate.of(2026, 12, 31);
     public static final int JUMLAH_PEKAN = 16;
 
+    /** Prodi untuk baris jadwal tetap/jadwal lama yang belum memiliki kolom PRODI. */
+    public static final String PRODI_DEFAULT = "Informatika";
+
     private static final DateTimeFormatter FORMAT_STEMPEL_ARSIP =
             DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss");
 
     private static final String HEADER_RUANGAN =
             "JENIS;KODE;NAMA;KAPASITAS;ATRIBUT_KHUSUS";
     private static final String HEADER_USERS =
-            "ID;NAMA;PASSWORD;PERAN";
+            "ID;NAMA;PASSWORD;PERAN;PRODI";
     private static final String HEADER_JADWAL_TETAP =
-            "HARI;JAM_MULAI;JAM_SELESAI;KODE_RUANG;ID_DOSEN;MATA_KULIAH;SEMESTER;KELAS;IS_PRAKTIKUM";
+            "PRODI;HARI;JAM_MULAI;JAM_SELESAI;KODE_RUANG;ID_DOSEN;MATA_KULIAH;SEMESTER;KELAS;IS_PRAKTIKUM";
     private static final String HEADER_JADWAL =
             "ID_JADWAL;JENIS;KODE_RUANG;ID_PEMINJAM;KEGIATAN;TANGGAL;JAM_MULAI;JAM_SELESAI;"
-            + "JUMLAH_PESERTA;STATUS;CATATAN_ADMIN;ID_JADWAL_ASAL;SEMESTER;KELAS;IS_PRAKTIKUM;KEPERLUAN";
+            + "JUMLAH_PESERTA;STATUS;CATATAN_ADMIN;ID_JADWAL_ASAL;SEMESTER;KELAS;IS_PRAKTIKUM;KEPERLUAN;PRODI";
 
     private final File folderData;
     private final File fileRuangan;
@@ -135,13 +143,56 @@ public class FileHandler {
         return hasil;
     }
 
+    /**
+     * Menimpa {@code ruangan.csv} dengan seluruh isi daftar.
+     *
+     * @throws UncheckedIOException bila file tidak dapat ditulis
+     */
+    public void saveRuangan(List<Ruangan> daftarRuangan) {
+        try (BufferedWriter tulis = bukaTulis(fileRuangan)) {
+            tulis.write(HEADER_RUANGAN);
+            tulis.newLine();
+            for (Ruangan r : daftarRuangan) {
+                String atribut;
+                if (r instanceof RuangKelas) {
+                    atribut = String.valueOf(((RuangKelas) r).isAdaProyektor());
+                } else if (r instanceof LabKomputer) {
+                    atribut = ((LabKomputer) r).getSpesifikasiPC();
+                } else if (r instanceof RuangRapat) {
+                    atribut = ((RuangRapat) r).getFasilitasRapat();
+                } else {
+                    atribut = "-";
+                }
+                String[] kolom = {
+                    sanitizeCsv(r.getJenisRuangan()),
+                    sanitizeCsv(r.getKodeRuang()),
+                    sanitizeCsv(r.getNamaRuang()),
+                    String.valueOf(r.getKapasitas()),
+                    sanitizeCsv(atribut)
+                };
+                tulis.write(String.join(DELIMITER, kolom));
+                tulis.newLine();
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException("Gagal menyimpan " + fileRuangan.getPath(), e);
+        }
+    }
+
     // ------------------------------------------------------------------
     // PENGGUNA
     // ------------------------------------------------------------------
 
-    /** Membaca seluruh akun pengguna dari {@code users.csv}. */
+    /**
+     * Membaca seluruh akun pengguna dari {@code users.csv}.
+     *
+     * <p>Password yang panjangnya bukan 64 karakter dianggap masih teks biasa dan
+     * dikonversi ke hash SHA-256 di memori; setelah itu {@link #saveUsers(List)}
+     * dipanggil sehingga {@code users.csv} ter-upgrade otomatis. File lama tanpa
+     * kolom PRODI juga ditulis ulang dalam format baru (prodi "-").
+     */
     public List<Pengguna> loadUsers() {
         List<Pengguna> hasil = new ArrayList<>();
+        boolean perluTulisUlang = false;
         for (String[] f : bacaCsv(fileUsers, HEADER_USERS)) {
             try {
                 if (f.length < 4) {
@@ -151,16 +202,25 @@ public class FileHandler {
                 String nama = f[1];
                 String password = f[2];
                 String peran = f[3].toUpperCase(Locale.ROOT);
+                String prodi = f.length >= 5 ? f[4] : "-";
+
+                if (f.length < 5) {
+                    perluTulisUlang = true;
+                }
+                if (password.length() != Pengguna.PANJANG_HASH) {
+                    password = Pengguna.hashSha256(password);
+                    perluTulisUlang = true;
+                }
 
                 switch (peran) {
                     case "ADMIN":
-                        hasil.add(new Admin(id, nama, password));
+                        hasil.add(new Admin(id, nama, password, prodi));
                         break;
                     case "DOSEN":
-                        hasil.add(new Dosen(id, nama, password));
+                        hasil.add(new Dosen(id, nama, password, prodi));
                         break;
                     case "MAHASISWA":
-                        hasil.add(new Mahasiswa(id, nama, password));
+                        hasil.add(new Mahasiswa(id, nama, password, prodi));
                         break;
                     default:
                         throw new IllegalArgumentException("peran tidak dikenal: " + f[3]);
@@ -169,7 +229,39 @@ public class FileHandler {
                 peringatan(fileUsers, f, e);
             }
         }
+        if (perluTulisUlang) {
+            try {
+                saveUsers(hasil);
+            } catch (UncheckedIOException e) {
+                System.err.println("[FileHandler] users.csv gagal di-upgrade ke hash: " + e.getMessage());
+            }
+        }
         return hasil;
+    }
+
+    /**
+     * Menimpa {@code users.csv} dengan seluruh isi daftar (password ditulis sebagai hash).
+     *
+     * @throws UncheckedIOException bila file tidak dapat ditulis
+     */
+    public void saveUsers(List<Pengguna> daftarUser) {
+        try (BufferedWriter tulis = bukaTulis(fileUsers)) {
+            tulis.write(HEADER_USERS);
+            tulis.newLine();
+            for (Pengguna p : daftarUser) {
+                String[] kolom = {
+                    sanitizeCsv(p.getIdPengguna()),
+                    sanitizeCsv(p.getNama()),
+                    sanitizeCsv(p.getPassword()),
+                    sanitizeCsv(p.getPeran()),
+                    sanitizeCsv(p.getProdi())
+                };
+                tulis.write(String.join(DELIMITER, kolom));
+                tulis.newLine();
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException("Gagal menyimpan " + fileUsers.getPath(), e);
+        }
     }
 
     // ------------------------------------------------------------------
@@ -226,9 +318,10 @@ public class FileHandler {
                     int semester = Integer.parseInt(f[12]);
                     String kelas = f[13];
                     boolean praktikum = Boolean.parseBoolean(f[14]);
+                    String prodi = f.length >= 17 ? f[16] : PRODI_DEFAULT;
                     hasil.add(new JadwalTetap(id, ruangan, peminjam, kegiatan, tanggal,
                             jamMulai, jamSelesai, peserta, status, catatan, idAsal,
-                            semester, kelas, praktikum));
+                            semester, kelas, praktikum, prodi));
                 } else if (jenis.equals("INSIDENTAL")) {
                     hasil.add(new JadwalInsidental(id, ruangan, peminjam, kegiatan, tanggal,
                             jamMulai, jamSelesai, peserta, status, catatan, idAsal, f[15]));
@@ -258,33 +351,36 @@ public class FileHandler {
                 String kelas = "-";
                 String praktikum = "false";
                 String keperluan = "-";
+                String prodi = "-";
 
                 if (j instanceof JadwalTetap) {
                     JadwalTetap t = (JadwalTetap) j;
                     semester = String.valueOf(t.getSemester());
                     kelas = bersihkan(t.getKelas());
                     praktikum = String.valueOf(t.isPraktikum());
+                    prodi = bersihkan(t.getProdi());
                 } else if (j instanceof JadwalInsidental) {
                     keperluan = bersihkan(((JadwalInsidental) j).getKeperluan());
                 }
 
                 String[] kolom = {
-                    j.getIdJadwal(),
-                    j.getJenisJadwal(),
-                    j.getRuangan().getKodeRuang(),
-                    j.getPeminjam().getIdPengguna(),
+                    sanitizeCsv(j.getIdJadwal()),
+                    sanitizeCsv(j.getJenisJadwal()),
+                    sanitizeCsv(j.getRuangan().getKodeRuang()),
+                    sanitizeCsv(j.getPeminjam().getIdPengguna()),
                     bersihkan(j.getKegiatan()),
                     j.getTanggal().toString(),
                     j.getJamMulai().toString(),
                     j.getJamSelesai().toString(),
                     String.valueOf(j.getJumlahPeserta()),
-                    j.getStatus(),
+                    sanitizeCsv(j.getStatus()),
                     bersihkan(j.getCatatanAdmin()),
                     bersihkan(j.getIdJadwalAsal()),
                     semester,
                     kelas,
                     praktikum,
-                    keperluan
+                    keperluan,
+                    prodi
                 };
                 tulis.write(String.join(DELIMITER, kolom));
                 tulis.newLine();
@@ -353,27 +449,110 @@ public class FileHandler {
     // GENERATE JADWAL TETAP
     // ------------------------------------------------------------------
 
-    /** Satu baris dari jadwal_tetap.csv yang sudah diurai. */
-    private static class BarisTetap {
-        DayOfWeek hari;
-        LocalTime jamMulai;
-        LocalTime jamSelesai;
-        Ruangan ruangan;
-        Pengguna dosen;
-        String kegiatan;
-        int semester;
-        String kelas;
-        boolean praktikum;
-    }
-
-    /** Satu kemunculan mingguan sebuah baris pada tanggal tertentu. */
+    /** Satu kemunculan mingguan sebuah template pada tanggal tertentu. */
     private static class Kemunculan {
         final LocalDate tanggal;
-        final BarisTetap baris;
+        final JadwalTetap template;
 
-        Kemunculan(LocalDate tanggal, BarisTetap baris) {
+        Kemunculan(LocalDate tanggal, JadwalTetap template) {
             this.tanggal = tanggal;
-            this.baris = baris;
+            this.template = template;
+        }
+    }
+
+    /**
+     * Membaca {@code data/jadwal_tetap.csv} menjadi daftar template (satu objek
+     * {@link JadwalTetap} per baris). Baris tanpa kolom PRODI (format lama 9 kolom)
+     * diberi prodi {@link #PRODI_DEFAULT}. Baris rusak dilewati dengan peringatan.
+     */
+    public List<JadwalTetap> loadJadwalTetap(List<Ruangan> daftarRuangan, List<Pengguna> daftarUser) {
+        return bacaJadwalTetapCsv(fileJadwalTetap, PRODI_DEFAULT, daftarRuangan, daftarUser);
+    }
+
+    /**
+     * Membaca file CSV jadwal tetap menjadi daftar template. Mendukung dua format:
+     * 10 kolom (diawali PRODI) dan 9 kolom (tanpa PRODI; diisi {@code prodiDefault}).
+     * Kolom PRODI yang kosong atau "-" juga diisi {@code prodiDefault}. Baris yang
+     * rusak (kolom salah, hari/jam tidak valid, ruangan atau pengguna tidak ada)
+     * dilewati dengan peringatan di {@code System.err}. Hari template disimpan pada
+     * tanggal acuan, lihat {@link JadwalTetap#buatTemplate}.
+     */
+    public List<JadwalTetap> bacaJadwalTetapCsv(File sumberCsv, String prodiDefault,
+                                                List<Ruangan> daftarRuangan,
+                                                List<Pengguna> daftarUser) {
+        Map<String, Ruangan> petaRuangan = petaRuangan(daftarRuangan);
+        Map<String, Pengguna> petaUser = petaUser(daftarUser);
+        List<JadwalTetap> hasil = new ArrayList<>();
+
+        for (String[] f : bacaCsv(sumberCsv, HEADER_JADWAL_TETAP)) {
+            try {
+                if (f[0].equalsIgnoreCase("HARI")) {
+                    continue; // header format 9 kolom
+                }
+                if (f.length < 9) {
+                    throw new IllegalArgumentException("kolom kurang dari 9");
+                }
+                int o = 0; // offset kolom: 1 bila baris memuat PRODI
+                String prodi = prodiDefault;
+                if (f.length >= 10) {
+                    o = 1;
+                    if (!f[0].isEmpty() && !f[0].equals("-")) {
+                        prodi = f[0];
+                    }
+                }
+                DayOfWeek hari = parseHari(f[o]);
+                LocalTime jamMulai = parseJam(f[o + 1]);
+                LocalTime jamSelesai = parseJam(f[o + 2]);
+                if (!jamSelesai.isAfter(jamMulai)) {
+                    throw new IllegalArgumentException("jam selesai tidak setelah jam mulai");
+                }
+                Ruangan ruangan = petaRuangan.get(f[o + 3]);
+                if (ruangan == null) {
+                    throw new IllegalArgumentException("ruangan tidak ditemukan: " + f[o + 3]);
+                }
+                Pengguna dosen = petaUser.get(f[o + 4]);
+                if (dosen == null) {
+                    throw new IllegalArgumentException("pengguna tidak ditemukan: " + f[o + 4]);
+                }
+                int semester = Integer.parseInt(f[o + 6]);
+                boolean praktikum = Boolean.parseBoolean(f[o + 8]);
+                hasil.add(JadwalTetap.buatTemplate(ruangan, dosen, f[o + 5], hari, jamMulai,
+                        jamSelesai, semester, f[o + 7], praktikum, prodi));
+            } catch (RuntimeException e) {
+                peringatan(sumberCsv, f, e);
+            }
+        }
+        return hasil;
+    }
+
+    /**
+     * Menimpa {@code jadwal_tetap.csv} dengan seluruh template pada daftar
+     * (format 10 kolom diawali PRODI).
+     *
+     * @throws UncheckedIOException bila file tidak dapat ditulis
+     */
+    public void saveJadwalTetap(List<JadwalTetap> daftarTemplate) {
+        try (BufferedWriter tulis = bukaTulis(fileJadwalTetap)) {
+            tulis.write(HEADER_JADWAL_TETAP);
+            tulis.newLine();
+            for (JadwalTetap t : daftarTemplate) {
+                String[] kolom = {
+                    sanitizeCsv(t.getProdi()),
+                    namaHari(t.getHari()),
+                    t.getJamMulai().toString(),
+                    t.getJamSelesai().toString(),
+                    sanitizeCsv(t.getRuangan().getKodeRuang()),
+                    sanitizeCsv(t.getPeminjam().getIdPengguna()),
+                    sanitizeCsv(t.getKegiatan()),
+                    String.valueOf(t.getSemester()),
+                    sanitizeCsv(t.getKelas()),
+                    String.valueOf(t.isPraktikum())
+                };
+                tulis.write(String.join(DELIMITER, kolom));
+                tulis.newLine();
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException("Gagal menyimpan " + fileJadwalTetap.getPath(), e);
         }
     }
 
@@ -407,6 +586,64 @@ public class FileHandler {
     public List<Jadwal> generateJadwalTetap(File sumberCsv, LocalDate tglMulai, LocalDate tglSelesai,
                                             int jumlahPekan, List<Ruangan> daftarRuangan,
                                             List<Pengguna> daftarUser) {
+        validasiRentang(tglMulai, tglSelesai, jumlahPekan);
+        List<JadwalTetap> templates = bacaJadwalTetapCsv(sumberCsv, PRODI_DEFAULT,
+                daftarRuangan, daftarUser);
+        if (templates.isEmpty()) {
+            System.err.println("[FileHandler] " + sumberCsv.getPath()
+                    + " kosong atau tidak ditemukan; tidak ada jadwal tetap yang digenerate.");
+            return new ArrayList<>();
+        }
+        return generateDariTemplate(templates, tglMulai, tglSelesai, jumlahPekan);
+    }
+
+    /**
+     * Men-generate pertemuan mingguan dari daftar template (aturan sama seperti
+     * {@link #generateJadwalTetap(LocalDate, LocalDate, int, List, List)}). Tidak
+     * membaca atau menulis file apa pun.
+     *
+     * @return jadwal "Terjadwal" terurut kronologis, membawa prodi dari template
+     * @throws IllegalArgumentException bila tanggal null, rentang terbalik, atau jumlahPekan &lt; 1
+     */
+    public List<Jadwal> generateDariTemplate(List<JadwalTetap> templates, LocalDate tglMulai,
+                                             LocalDate tglSelesai, int jumlahPekan) {
+        validasiRentang(tglMulai, tglSelesai, jumlahPekan);
+
+        List<Kemunculan> semua = new ArrayList<>();
+        for (JadwalTetap t : templates) {
+            for (int pekan = 0; pekan < jumlahPekan; pekan++) {
+                LocalDate tanggal = tglMulai
+                        .plusWeeks(pekan)
+                        .with(TemporalAdjusters.nextOrSame(t.getHari()));
+                if (tanggal.isAfter(tglSelesai)) {
+                    break;
+                }
+                semua.add(new Kemunculan(tanggal, t));
+            }
+        }
+
+        // Urutkan kronologis supaya ID jadwal (JDW-001, ...) naik mengikuti tanggal.
+        semua.sort(Comparator
+                .comparing((Kemunculan k) -> k.tanggal)
+                .thenComparing(k -> k.template.getJamMulai())
+                .thenComparing(k -> k.template.getRuangan().getKodeRuang()));
+
+        List<Jadwal> hasil = new ArrayList<>();
+        for (Kemunculan k : semua) {
+            JadwalTetap t = k.template;
+            String kegiatan = (t.isPraktikum() && !t.getKegiatan().contains("(Praktikum)"))
+                    ? t.getKegiatan() + " (Praktikum)"
+                    : t.getKegiatan();
+            JadwalTetap jadwal = new JadwalTetap(t.getRuangan(), t.getPeminjam(), kegiatan,
+                    k.tanggal, t.getJamMulai(), t.getJamSelesai(), 0, t.getSemester(),
+                    t.getKelas(), t.isPraktikum(), t.getProdi());
+            jadwal.setStatus(Jadwal.STATUS_TERJADWAL);
+            hasil.add(jadwal);
+        }
+        return hasil;
+    }
+
+    private void validasiRentang(LocalDate tglMulai, LocalDate tglSelesai, int jumlahPekan) {
         if (tglMulai == null || tglSelesai == null) {
             throw new IllegalArgumentException("Tanggal mulai dan selesai tidak boleh kosong.");
         }
@@ -417,74 +654,6 @@ public class FileHandler {
         if (jumlahPekan < 1) {
             throw new IllegalArgumentException("Jumlah pekan minimal 1.");
         }
-
-        Map<String, Ruangan> petaRuangan = petaRuangan(daftarRuangan);
-        Map<String, Pengguna> petaUser = petaUser(daftarUser);
-        List<Jadwal> hasil = new ArrayList<>();
-
-        List<String[]> barisCsv = bacaCsv(sumberCsv, HEADER_JADWAL_TETAP);
-        if (barisCsv.isEmpty()) {
-            System.err.println("[FileHandler] " + sumberCsv.getPath()
-                    + " kosong atau tidak ditemukan; tidak ada jadwal tetap yang digenerate.");
-            return hasil;
-        }
-
-        List<Kemunculan> semua = new ArrayList<>();
-        for (String[] f : barisCsv) {
-            try {
-                if (f.length < 9) {
-                    throw new IllegalArgumentException("kolom kurang dari 9");
-                }
-                BarisTetap b = new BarisTetap();
-                b.hari = parseHari(f[0]);
-                b.jamMulai = parseJam(f[1]);
-                b.jamSelesai = parseJam(f[2]);
-                if (!b.jamSelesai.isAfter(b.jamMulai)) {
-                    throw new IllegalArgumentException("jam selesai tidak setelah jam mulai");
-                }
-                b.ruangan = petaRuangan.get(f[3]);
-                if (b.ruangan == null) {
-                    throw new IllegalArgumentException("ruangan tidak ditemukan: " + f[3]);
-                }
-                b.dosen = petaUser.get(f[4]);
-                if (b.dosen == null) {
-                    throw new IllegalArgumentException("pengguna tidak ditemukan: " + f[4]);
-                }
-                b.semester = Integer.parseInt(f[6]);
-                b.kelas = f[7];
-                b.praktikum = Boolean.parseBoolean(f[8]);
-                b.kegiatan = (b.praktikum && !f[5].contains("(Praktikum)"))
-                        ? f[5] + " (Praktikum)"
-                        : f[5];
-
-                for (int pekan = 0; pekan < jumlahPekan; pekan++) {
-                    LocalDate tanggal = tglMulai
-                            .plusWeeks(pekan)
-                            .with(TemporalAdjusters.nextOrSame(b.hari));
-                    if (tanggal.isAfter(tglSelesai)) {
-                        break;
-                    }
-                    semua.add(new Kemunculan(tanggal, b));
-                }
-            } catch (RuntimeException e) {
-                peringatan(sumberCsv, f, e);
-            }
-        }
-
-        // Urutkan kronologis supaya ID jadwal (JDW-001, ...) naik mengikuti tanggal.
-        semua.sort(Comparator
-                .comparing((Kemunculan k) -> k.tanggal)
-                .thenComparing(k -> k.baris.jamMulai)
-                .thenComparing(k -> k.baris.ruangan.getKodeRuang()));
-
-        for (Kemunculan k : semua) {
-            BarisTetap b = k.baris;
-            JadwalTetap jadwal = new JadwalTetap(b.ruangan, b.dosen, b.kegiatan, k.tanggal,
-                    b.jamMulai, b.jamSelesai, 0, b.semester, b.kelas, b.praktikum);
-            jadwal.setStatus(Jadwal.STATUS_TERJADWAL);
-            hasil.add(jadwal);
-        }
-        return hasil;
     }
 
     // ------------------------------------------------------------------
@@ -559,13 +728,40 @@ public class FileHandler {
                 new OutputStreamWriter(new FileOutputStream(file), StandardCharsets.UTF_8));
     }
 
-    /** Membuat teks aman untuk CSV: tanpa titik koma dan baris baru, dan tidak kosong. */
-    private String bersihkan(String teks) {
+    /**
+     * Membuat teks aman untuk CSV: titik koma diganti koma, serta {@code \r} dan
+     * {@code \n} diganti spasi. {@code null} menjadi teks kosong.
+     */
+    private String sanitizeCsv(String teks) {
         if (teks == null) {
-            return "-";
+            return "";
         }
-        String bersih = teks.replace(DELIMITER, ",").replace("\r", " ").replace("\n", " ").trim();
+        return teks.replace(DELIMITER, ",").replace("\r", " ").replace("\n", " ");
+    }
+
+    /** {@link #sanitizeCsv(String)} ditambah trim; hasil kosong menjadi "-". */
+    private String bersihkan(String teks) {
+        String bersih = sanitizeCsv(teks).trim();
         return bersih.isEmpty() ? "-" : bersih;
+    }
+
+    private String namaHari(DayOfWeek hari) {
+        switch (hari) {
+            case MONDAY:
+                return "Senin";
+            case TUESDAY:
+                return "Selasa";
+            case WEDNESDAY:
+                return "Rabu";
+            case THURSDAY:
+                return "Kamis";
+            case FRIDAY:
+                return "Jumat";
+            case SATURDAY:
+                return "Sabtu";
+            default:
+                return "Minggu";
+        }
     }
 
     private DayOfWeek parseHari(String teks) {
