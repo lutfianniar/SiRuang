@@ -10,6 +10,9 @@ import model.Pengguna;
 import model.RuangKelas;
 import model.RuangRapat;
 import model.Ruangan;
+import model.Admin;
+import model.Dosen;
+import model.Mahasiswa;
 
 import java.io.File;
 import java.io.IOException;
@@ -195,6 +198,98 @@ public class JadwalManager {
         } catch (UncheckedIOException e) {
             user.setPasswordHash(hashLamaUser);
             tersimpan.setPasswordHash(hashLamaTersimpan);
+            throw e;
+        }
+    }
+
+    /** Salinan daftar seluruh pengguna. */
+    public synchronized List<Pengguna> getDaftarUser() {
+        return new ArrayList<>(daftarUser);
+    }
+
+    /**
+     * Menambah pengguna baru dan menyimpannya ke {@code users.csv}.
+     *
+     * @throws IllegalArgumentException bila data kosong, ID sudah terdaftar, atau nama kosong
+     */
+    public synchronized void tambahUser(Pengguna userBaru) {
+        if (userBaru == null) {
+            throw new IllegalArgumentException("Data pengguna tidak boleh kosong.");
+        }
+        String id = userBaru.getIdPengguna();
+        if (id == null || id.trim().isEmpty()) {
+            throw new IllegalArgumentException("ID Pengguna tidak boleh kosong.");
+        }
+        if (userBaru.getNama() == null || userBaru.getNama().trim().isEmpty()) {
+            throw new IllegalArgumentException("Nama pengguna tidak boleh kosong.");
+        }
+        for (Pengguna p : daftarUser) {
+            if (p.getIdPengguna().equalsIgnoreCase(id.trim())) {
+                throw new IllegalArgumentException("ID Pengguna " + id.trim() + " sudah digunakan.");
+            }
+        }
+
+        userBaru.setIdPengguna(id.trim());
+        userBaru.setNama(userBaru.getNama().trim());
+        daftarUser.add(userBaru);
+        try {
+            fileHandler.saveUsers(daftarUser);
+        } catch (UncheckedIOException e) {
+            daftarUser.remove(userBaru);
+            throw e;
+        }
+    }
+
+    /**
+     * Mengubah nama, program studi, dan (opsional) password pengguna, lalu menyimpannya ke {@code users.csv}.
+     *
+     * @param passwordBaruOpsional jika kosong/null, password lama dipertahankan
+     * @throws IllegalArgumentException bila pengguna tidak ditemukan, nama kosong, atau password baru &lt; 6 karakter
+     */
+    public synchronized void editUser(String idPengguna, String namaBaru, String prodiBaru,
+                                      String passwordBaruOpsional) {
+        if (idPengguna == null || idPengguna.trim().isEmpty()) {
+            throw new IllegalArgumentException("ID Pengguna tidak valid.");
+        }
+        Pengguna target = null;
+        for (Pengguna p : daftarUser) {
+            if (p.getIdPengguna().equalsIgnoreCase(idPengguna.trim())) {
+                target = p;
+                break;
+            }
+        }
+        if (target == null) {
+            throw new IllegalArgumentException("Pengguna dengan ID " + idPengguna + " tidak ditemukan.");
+        }
+        if (namaBaru == null || namaBaru.trim().isEmpty()) {
+            throw new IllegalArgumentException("Nama pengguna tidak boleh kosong.");
+        }
+
+        String hashBaru = null;
+        if (passwordBaruOpsional != null && !passwordBaruOpsional.isEmpty()) {
+            if (passwordBaruOpsional.length() < MIN_PANJANG_PASSWORD) {
+                throw new IllegalArgumentException(
+                        "Password baru minimal " + MIN_PANJANG_PASSWORD + " karakter.");
+            }
+            hashBaru = Pengguna.hashSha256(passwordBaruOpsional);
+        }
+
+        String namaLama = target.getNama();
+        String prodiLama = target.getProdi();
+        String hashLama = target.getPassword();
+
+        target.setNama(namaBaru.trim());
+        target.setProdi(prodiBaru);
+        if (hashBaru != null) {
+            target.setPasswordHash(hashBaru);
+        }
+
+        try {
+            fileHandler.saveUsers(daftarUser);
+        } catch (UncheckedIOException e) {
+            target.setNama(namaLama);
+            target.setProdi(prodiLama);
+            target.setPasswordHash(hashLama);
             throw e;
         }
     }

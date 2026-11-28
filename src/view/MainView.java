@@ -60,7 +60,8 @@ public class MainView extends BorderPane {
     private final Button[] tombolNavigasi;
     private final String[] teksNavigasi = {
         "Dashboard", "Daftar Ruangan", "Peminjaman Ruangan",
-        "Jadwal Ruangan", "Kelola Jadwal", "Riwayat Peminjaman", "Profil Saya"
+        "Jadwal Ruangan", "Kelola Jadwal", "Kelola Pengguna",
+        "Riwayat Peminjaman", "Profil Saya"
     };
 
     private final String[] ikonNavigasi = {
@@ -74,9 +75,11 @@ public class MainView extends BorderPane {
         "M8 3v3M16 3v3M4 9h16M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z M9 14l2 2 4-4",
         // 4. Kelola Jadwal (buku terbuka)
         "M12 6.5C10.5 5 8 4.5 5 4.5a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1c3 0 5.5.5 7 2 1.5-1.5 4-2 7-2a1 1 0 0 0 1-1v-12a1 1 0 0 0-1-1c-3 0-5.5.5-7 2z M12 6.5v14",
-        // 5. Riwayat Peminjaman (jam riwayat)
+        // 5. Kelola Pengguna (ikon pengguna ganda)
+        "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75",
+        // 6. Riwayat Peminjaman (jam riwayat)
         "M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3.5 2",
-        // 6. Profil Saya (kartu ID pengguna)
+        // 7. Profil Saya (kartu ID pengguna)
         "M9 4h6a1 1 0 0 1 1 1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1a1 1 0 0 1 1-1z M12 12a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z M8.5 16.5c.8-1.6 2.1-2.3 3.5-2.3s2.7.7 3.5 2.3"
     };
 
@@ -89,6 +92,9 @@ public class MainView extends BorderPane {
     private final Node halamanRiwayat;
     private final Node halamanProfil;
     private final Node halamanTemplate;
+    private final PenggunaPanel penggunaPanel;
+    private final Button btnPengguna;
+    private final Node halamanPengguna;
 
     public MainView(Pengguna userLogin) {
         setStyle("-fx-background-color: #F1F5F9;");
@@ -100,6 +106,7 @@ public class MainView extends BorderPane {
         riwayatPanel = new RiwayatPanel(isAdmin);
         ruanganPanel = new RuanganPanel(isAdmin);
         jadwalTetapPanel = new JadwalTetapPanel();
+        penggunaPanel = new PenggunaPanel();
 
         sidebar = new VBox(8);
         sidebar.setPrefWidth(232);
@@ -127,11 +134,15 @@ public class MainView extends BorderPane {
         btnPeminjaman = buatTombolNavigasi(2);
         btnJadwal = buatTombolNavigasi(3);
         btnTemplate = buatTombolNavigasi(4);
-        btnRiwayat = buatTombolNavigasi(5);
-        btnProfil = buatTombolNavigasi(6);
+        btnPengguna = buatTombolNavigasi(5);
+        btnRiwayat = buatTombolNavigasi(6);
+        btnProfil = buatTombolNavigasi(7);
+
         btnTemplate.setVisible(isAdmin);
         btnTemplate.setManaged(isAdmin);
-        tombolNavigasi = new Button[]{btnDashboard, btnRuangan, btnPeminjaman, btnJadwal, btnTemplate, btnRiwayat, btnProfil};
+        btnPengguna.setVisible(isAdmin);
+        btnPengguna.setManaged(isAdmin);
+        tombolNavigasi = new Button[]{btnDashboard, btnRuangan, btnPeminjaman, btnJadwal, btnTemplate, btnPengguna, btnRiwayat, btnProfil}; 
 
         Region sideSpacer = new Region();
         VBox.setVgrow(sideSpacer, Priority.ALWAYS);
@@ -140,7 +151,7 @@ public class MainView extends BorderPane {
         lblPeran.setPadding(new Insets(12, 10, 4, 10));
         lblPeran.setStyle("-fx-text-fill: #64748B; -fx-font-size: 10px; -fx-border-color: #E2E8F0 transparent transparent transparent;");
         sidebar.getChildren().addAll(brand, lblNavigasi, btnDashboard, btnRuangan, btnPeminjaman,
-                btnJadwal, btnTemplate, btnRiwayat, btnProfil, sideSpacer, lblPeran);
+                btnJadwal, btnTemplate, btnPengguna, btnRiwayat, btnProfil, sideSpacer, lblPeran);
         setLeft(sidebar);
 
         btnToggleSidebar = new Button("☰");
@@ -181,6 +192,7 @@ public class MainView extends BorderPane {
         profilPanel = new ProfilPanel(userLogin);
         halamanProfil = buatScroll(profilPanel);
         halamanTemplate = buatScroll(jadwalTetapPanel);
+        halamanPengguna = penggunaPanel;
 
         areaKonten = new StackPane();
         areaKonten.setStyle("-fx-background-color: #F1F5F9;");
@@ -194,6 +206,7 @@ public class MainView extends BorderPane {
         btnPeminjaman.setOnAction(e -> aturKonten(halamanPeminjaman, "Peminjaman Ruangan", btnPeminjaman));
         btnJadwal.setOnAction(e -> aturKonten(halamanJadwal, "Jadwal Ruangan", btnJadwal));
         btnTemplate.setOnAction(e -> aturKonten(halamanTemplate, "Kelola Jadwal", btnTemplate));
+        btnPengguna.setOnAction(e -> aturKonten(halamanPengguna, "Kelola Pengguna", btnPengguna));
         btnRiwayat.setOnAction(e -> aturKonten(halamanRiwayat, "Riwayat Peminjaman", btnRiwayat));
         btnProfil.setOnAction(e -> aturKonten(halamanProfil, "Profil Saya", btnProfil));
         btnToggleSidebar.setOnAction(e -> toggleSidebar());
@@ -362,4 +375,5 @@ public class MainView extends BorderPane {
     public void bukaTabPeminjaman() { aturKonten(halamanPeminjaman, "Peminjaman Ruangan", btnPeminjaman); }
     public void bukaTabRiwayat() { aturKonten(halamanRiwayat, "Riwayat Peminjaman", btnRiwayat); }
     public void bukaTabTemplate() { if (isAdmin) aturKonten(halamanTemplate, "Kelola Jadwal", btnTemplate); }
+    public PenggunaPanel getPenggunaPanel() { return penggunaPanel; }
 }

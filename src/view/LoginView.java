@@ -107,8 +107,8 @@ public class LoginView extends VBox {
 
         Label lblPanduanIsi = new Label(
                 "• Admin: ADM01 / admin123\n" +
-                "• Dosen: DSN01 s.d. DSN19 / dosen123\n" +
-                "• Mahasiswa: sesuai ID di data/users.csv / mhs123"
+                "• Dosen: DSN01 / dosen123\n" +
+                "• Mahasiswa: MHS01 / mhs123"
         );
         lblPanduanIsi.setStyle("-fx-text-fill: #64748B; -fx-font-size: 11px;");
 

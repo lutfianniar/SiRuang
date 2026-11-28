@@ -23,6 +23,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Window;
+import javafx.scene.control.PasswordField;
 import model.Jadwal;
 import model.JadwalInsidental;
 import model.JadwalTetap;
@@ -31,6 +32,9 @@ import model.Pengguna;
 import model.RuangKelas;
 import model.RuangRapat;
 import model.Ruangan;
+import model.Admin;
+import model.Dosen;
+import model.Mahasiswa;
 import service.FileHandler;
 import service.JadwalManager;
 import view.FormPanel;
@@ -39,6 +43,7 @@ import view.JadwalTablePanel;
 import view.MainView;
 import view.ModernDialog;
 import view.ProfilPanel;
+import view.PenggunaPanel;
 
 public class JadwalController {
     private final JadwalManager manager;
@@ -98,7 +103,19 @@ public class JadwalController {
             mainView.getJadwalTetapPanel().getBtnTambah().setOnAction(e -> tanganiTambahTemplate());
             mainView.getJadwalTetapPanel().getBtnHapus().setOnAction(e -> tanganiHapusTemplate());
             mainView.getJadwalTetapPanel().getBtnImpor().setOnAction(e -> tanganiImporTemplate());
+            mainView.getPenggunaPanel().getBtnTambah().setOnAction(e -> tampilkanDialogPengguna(null));
+            mainView.getPenggunaPanel().getBtnEdit().setOnAction(e -> {
+                Pengguna terpilih = mainView.getPenggunaPanel().getPenggunaTerpilih();
+                if (terpilih == null) {
+                    tampilkanAlert(Alert.AlertType.WARNING, "Belum Memilih Pengguna",
+                            "Pilih satu baris pengguna pada tabel terlebih dahulu.");
+                    return;
+                }
+                tampilkanDialogPengguna(terpilih);
+            });
+            muatDataPengguna();
             muatDataTemplate();
+            
         }
         mainView.getProfilPanel().getBtnUbahPassword().setOnAction(e -> tanganiUbahPassword());
         mainView.getDashboardPanel().getBtnBukaJadwal().setOnAction(e -> mainView.bukaTabJadwal());
@@ -315,6 +332,102 @@ public class JadwalController {
         mainView.getRuanganPanel().setDaftarRuangan(ruangan);
         formPanel.setDaftarRuangan(ruangan);
         muatDataTemplate();
+    }
+
+    private void muatDataPengguna() {
+    mainView.getPenggunaPanel().setDaftarPengguna(manager.getDaftarUser());
+    muatDataTemplate(); // Memperbarui dropdown dosen & prodi di Kelola Jadwal
+    }
+
+    private void tampilkanDialogPengguna(Pengguna target) {
+        GridPane grid = new GridPane();
+        grid.setHgap(10);
+        grid.setVgap(10);
+        grid.setPadding(new Insets(4, 0, 4, 0));
+        aturKolomGrid(grid, 130);
+
+        TextField txtId = new TextField(target == null ? "" : target.getIdPengguna());
+        txtId.setPromptText("Contoh: DSN005 atau MHS010");
+        txtId.setDisable(target != null);
+
+        TextField txtNama = new TextField(target == null ? "" : target.getNama());
+        txtNama.setPromptText("Nama lengkap beserta gelar");
+
+        ComboBox<String> cbPeran = new ComboBox<>();
+        cbPeran.getItems().addAll("DOSEN", "MAHASISWA", "ADMIN");
+        cbPeran.setValue(target == null ? "DOSEN" : target.getPeran());
+        cbPeran.setDisable(target != null);
+        cbPeran.setMaxWidth(Double.MAX_VALUE);
+
+        ComboBox<String> cbProdi = new ComboBox<>();
+        cbProdi.setEditable(true);
+        cbProdi.getItems().addAll("Informatika", "Sains Data", "-");
+        cbProdi.setValue(target == null ? "Sains Data" : target.getProdi());
+        cbProdi.setMaxWidth(Double.MAX_VALUE);
+
+        PasswordField txtPassword = new PasswordField();
+        txtPassword.setPromptText(target == null
+                ? "Minimal 6 karakter"
+                : "Kosongkan jika tidak mengubah kata sandi");
+
+        grid.addRow(0, new Label("ID Pengguna"), txtId);
+        grid.addRow(1, new Label("Nama Lengkap"), txtNama);
+        grid.addRow(2, new Label("Peran"), cbPeran);
+        grid.addRow(3, new Label("Program Studi"), cbProdi);
+        grid.addRow(4, new Label(target == null ? "Kata Sandi" : "Kata Sandi Baru"), txtPassword);
+
+        for (int i = 0; i < grid.getChildren().size(); i++) {
+            javafx.scene.Node node = grid.getChildren().get(i);
+            if (node instanceof Label label) {
+                label.setStyle("-fx-text-fill: #475569; -fx-font-size: 12px; -fx-font-weight: bold;");
+            }
+        }
+
+        ModernDialog dialog = new ModernDialog(
+                pemilikDialog(),
+                target == null ? "Tambah pengguna" : "Ubah pengguna",
+                "DATA MASTER · PENGGUNA",
+                grid,
+                ModernDialog.Tone.NEUTRAL,
+                540,
+                ModernDialog.Action.secondary("batal", "Batal"),
+                ModernDialog.Action.primary("simpan", "Simpan Pengguna")
+        );
+
+        if (!"simpan".equals(dialog.open())) return;
+
+        String id = txtId.getText().trim();
+        String nama = txtNama.getText().trim();
+        String peran = cbPeran.getValue();
+        String prodi = cbProdi.getEditor().getText() == null ? "-" : cbProdi.getEditor().getText().trim();
+        String sandi = txtPassword.getText();
+
+        try {
+            if (target == null) {
+                if (sandi == null || sandi.length() < 6) {
+                    tampilkanAlert(Alert.AlertType.WARNING, "Kata Sandi Tidak Valid",
+                            "Kata sandi pengguna baru minimal 6 karakter.");
+                    return;
+                }
+                String hash = Pengguna.hashSha256(sandi);
+                Pengguna baru = switch (peran) {
+                    case "ADMIN" -> new Admin(id, nama, hash, prodi);
+                    case "MAHASISWA" -> new Mahasiswa(id, nama, hash, prodi);
+                    default -> new Dosen(id, nama, hash, prodi);
+                };
+                manager.tambahUser(baru);
+                muatDataPengguna();
+                tampilkanAlert(Alert.AlertType.INFORMATION, "Pengguna Berhasil Ditambahkan",
+                        "Akun " + id + " (" + nama + ") telah disimpan ke data/users.csv.");
+            } else {
+                manager.editUser(target.getIdPengguna(), nama, prodi, sandi);
+                muatDataPengguna();
+                tampilkanAlert(Alert.AlertType.INFORMATION, "Pengguna Berhasil Diperbarui",
+                        "Perubahan data untuk " + target.getIdPengguna() + " telah disimpan.");
+            }
+        } catch (IllegalArgumentException | IllegalStateException | UncheckedIOException ex) {
+            tampilkanAlert(Alert.AlertType.WARNING, "Data Pengguna Tidak Valid", ex.getMessage());
+        }
     }
 
     private void tanganiDetailRiwayat() {

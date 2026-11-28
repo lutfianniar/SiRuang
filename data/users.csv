@@ -1,25 +1,32 @@
 ID;NAMA;PASSWORD;PERAN;PRODI
-ADM01;Staf Sarpras FATISDA;240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9;ADMIN;-
-DSN01;Prof. Drs. Bambang Harjito M.App.Sc., Ph.D;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
-DSN02;Dr. Wiranto M.Kom., M.Cs;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
-DSN03;Dr. Umi Salamah S.Si., M.Kom;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
-DSN04;Prof. Dr. Wiharto S.T., M.Kom;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
-DSN05;Ir. Hasan Dwi Cahyono S.Kom., M.Kom.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
-DSN06;Esti Suryani S.Si., M.Kom;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
-DSN07;Dr. Wisnu Widiarto S.Si., M.T.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
-DSN08;Brilyan Hendrasuryawan S.Kom., M.T.I.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
-DSN09;Haryono Setiadi ST., M.Eng;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
-DSN10;Shaifudin Zuhdi M.Cs.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
-DSN11;Herdito Ibnu Dewangkoro M.Kom.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
-DSN12;Ery Permana Yudha S.Kom., M.Kom.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
-DSN13;Arif Rohmadi S.Kom., M.Cs.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
-DSN14;Akhmad Syaifuddin S.Si., M.Cs.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
-DSN15;Ardhi Wijayanto S.Kom., M.Cs;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
-DSN16;Heri Prasetyo S.Kom, M.Sc.Eng., Ph.D.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
-DSN17;Dr. Afrizal Doewes S.Kom., M.Sc.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
-DSN18;Ristu Saptono S.Si., M.T., Ph.D;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
-DSN19;Rini Anggrainingsih S.T., M.T., Ph.D;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
-TEAM_TEACHING;Team Teaching;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;-
-MHS01;PJ Kelas D Informatika Semester 3;eb67db6839be4d7309b3a070101dc9756e443291a945df9d0b8afa433678cb44;MAHASISWA;Informatika
+ADM01;Admin Fakultas FATISDA;240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9;ADMIN;Fakultas
+DSN01;Dosen FATISDA (uji coba);6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;FATISDA
+BHJ;Prof. Drs. Bambang Harjito M.App.Sc., Ph.D;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
+WRT;Dr. Wiranto M.Kom., M.Cs;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
+USM;Dr. Umi Salamah S.Si., M.Kom;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
+WHT;Prof. Dr. Wiharto S.T., M.Kom;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
+BHS;Brilyan Hendrasuryawan S.Kom., M.T.I.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
+HST;Haryono Setiadi ST., M.Eng;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
+SZD;Shaifudin Zuhdi M.Cs.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
+HID;Herdito Ibnu Dewangkoro M.Kom.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
+EPY;Ery Permana Yudha S.Kom., M.Kom.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
+ARM;Arif Rohmadi S.Kom., M.Cs.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
+ASF;Akhmad Syaifuddin S.Si., M.Cs.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
+AWY;Ardhi Wijayanto S.Kom., M.Cs;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
+HPS;Heri Prasetyo S.Kom, M.Sc.Eng., Ph.D.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
+ADW;Dr. Afrizal Doewes S.Kom., M.Sc.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
+RST;Ristu Saptono S.Si., M.T., Ph.D;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
+RAN;Rini Anggrainingsih S.T., M.T., Ph.D;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Informatika
+HDC;Ir. Hasan Dwi Cahyono S.Kom., M.Kom.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Sains Data
+WWD;Dr. Wisnu Widiarto S.Si., M.T.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Sains Data
+ESR;Esti Suryani S.Si., M.Kom;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Sains Data
+DWW;Prof. Dr. Techn. Dewi Wisnu Wardani S.Kom., M.S.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Sains Data
+BWD;Bambang Widoyono S.T., M.T.I.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Sains Data
+EPR;Endra Pratama S.Si., M.Cs.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Sains Data
+FMS;Fajar Muslim S.T., M.T.;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Sains Data
+MFN;Muhammad Fahmy Nadhif S.Kom., M.T;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Sains Data
+TEAM_TEACHING;Team Teaching;6a43336baf50915c0042ba1ccecc7c75072763569bf8ad735bd7f6b4419ceb67;DOSEN;Fakultas
+MHS01;PJ Kelas Informatika;eb67db6839be4d7309b3a070101dc9756e443291a945df9d0b8afa433678cb44;MAHASISWA;Informatika
 MHS02;Ketua HIMA Informatika;eb67db6839be4d7309b3a070101dc9756e443291a945df9d0b8afa433678cb44;MAHASISWA;Informatika
-MHS03;Ketua BEM FATISDA;eb67db6839be4d7309b3a070101dc9756e443291a945df9d0b8afa433678cb44;MAHASISWA;FATISDA
+MHS03;Ketua BEM FATISDA;eb67db6839be4d7309b3a070101dc9756e443291a945df9d0b8afa433678cb44;MAHASISWA;Informatika
+MHS_SD01;PJ Kelas Sains Data;eb67db6839be4d7309b3a070101dc9756e443291a945df9d0b8afa433678cb44;MAHASISWA;Sains Data

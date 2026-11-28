@@ -1,161 +1,161 @@
 PRODI;HARI;JAM_MULAI;JAM_SELESAI;KODE_RUANG;ID_DOSEN;MATA_KULIAH;SEMESTER;KELAS;IS_PRAKTIKUM
 Sains Data;Senin;07:30;08:20;B.4.05;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
-Informatika;Senin;07:30;09:15;B4-10;DSN17;Pemrograman Berorientasi Objek;3;B;false
-Informatika;Senin;07:30;10:10;B4-11;DSN06;Statistika & Probabilitas;1;D;false
-Informatika;Senin;07:30;10:10;B4-12;DSN08;Basis Data;3;A;false
+Informatika;Senin;07:30;09:15;B4-10;ADW;Pemrograman Berorientasi Objek;3;B;false
+Informatika;Senin;07:30;10:10;B4-11;ESR;Statistika & Probabilitas;1;D;false
+Informatika;Senin;07:30;10:10;B4-12;BHS;Basis Data;3;A;false
 Sains Data;Senin;07:30;13:50;Pasca 1301;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
-Informatika;Senin;07:30;10:10;Pasca 1304;DSN07;Sistem Terdistribusi;5;A;false
-Informatika;Senin;07:30;09:15;Pasca 1312;DSN10;Sistem Digital;1;C;false
-Informatika;Senin;07:30;08:20;UPT TIK Lt 4;DSN13;Pemrograman Berorientasi Objek;3;C;true
-Informatika;Senin;08:25;09:15;B.4.04;DSN14;Sistem Digital;1;A;true
-Informatika;Senin;09:20;12:00;B4-10;DSN11;Pengolahan Citra Digital;5;D;false
-Informatika;Senin;09:20;12:00;Pasca 1312;DSN16;Computer Vision;7;A;false
-Informatika;Senin;09:20;11:05;UPT TIK Lt 4;DSN09;Etika Profesi;7;B;false
-Informatika;Senin;10:15;11:05;B.4.05;DSN10;Sistem Digital;1;C;false
-Informatika;Senin;10:15;12:00;B4-11;DSN14;Sistem Digital;1;A;false
-Informatika;Senin;10:15;12:00;B4-12;DSN03;Metode Numerik;3;A;false
-Informatika;Senin;10:15;12:00;Pasca 1304;DSN19;Interaksi Manusia & Komputer;5;A;false
-Informatika;Senin;10:15;11:05;UPT TIK Lt 3;DSN01;Konsep Pemrograman;1;B;true
-Informatika;Senin;11:10;12:00;B.4.04;DSN12;Sistem Operasi;3;B;true
+Informatika;Senin;07:30;10:10;Pasca 1304;WWD;Sistem Terdistribusi;5;A;false
+Informatika;Senin;07:30;09:15;Pasca 1312;SZD;Sistem Digital;1;C;false
+Informatika;Senin;07:30;08:20;UPT TIK Lt 4;ARM;Pemrograman Berorientasi Objek;3;C;true
+Informatika;Senin;08:25;09:15;B.4.04;ASF;Sistem Digital;1;A;true
+Informatika;Senin;09:20;12:00;B4-10;HID;Pengolahan Citra Digital;5;D;false
+Informatika;Senin;09:20;12:00;Pasca 1312;HPS;Computer Vision;7;A;false
+Informatika;Senin;09:20;11:05;UPT TIK Lt 4;HST;Etika Profesi;7;B;false
+Informatika;Senin;10:15;11:05;B.4.05;SZD;Sistem Digital;1;C;false
+Informatika;Senin;10:15;12:00;B4-11;ASF;Sistem Digital;1;A;false
+Informatika;Senin;10:15;12:00;B4-12;USM;Metode Numerik;3;A;false
+Informatika;Senin;10:15;12:00;Pasca 1304;RAN;Interaksi Manusia & Komputer;5;A;false
+Informatika;Senin;10:15;11:05;UPT TIK Lt 3;BHJ;Konsep Pemrograman;1;B;true
+Informatika;Senin;11:10;12:00;B.4.04;EPY;Sistem Operasi;3;B;true
 Sains Data;Senin;11:10;12:00;B.4.05;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
-Informatika;Senin;13:00;13:50;B.4.04;DSN01;Konsep Pemrograman;1;A;true
+Informatika;Senin;13:00;13:50;B.4.04;BHJ;Konsep Pemrograman;1;A;true
 Informatika;Senin;13:00;16:20;B.4.05;TEAM_TEACHING;Fisika;1;B;false
-Informatika;Senin;13:00;16:20;B4-10;DSN02;Data Mining;5;A;false
-Informatika;Senin;13:00;16:20;B4-11;DSN04;Kecerdasan Komputasional;7;A;false
-Informatika;Senin;13:00;16:20;B4-12;DSN12;Sistem Terdistribusi;5;D;false
+Informatika;Senin;13:00;16:20;B4-10;WRT;Data Mining;5;A;false
+Informatika;Senin;13:00;16:20;B4-11;WHT;Kecerdasan Komputasional;7;A;false
+Informatika;Senin;13:00;16:20;B4-12;EPY;Sistem Terdistribusi;5;D;false
 Sains Data;Senin;13:00;16:20;Pasca 1304;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
 Sains Data;Senin;13:00;17:15;Pasca 1312;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
-Informatika;Senin;13:00;16:20;UPT TIK Lt 4;DSN10;Machine Learning;5;B;false
+Informatika;Senin;13:00;16:20;UPT TIK Lt 4;SZD;Machine Learning;5;B;false
 Informatika;Senin;13:55;17:15;Pasca 1301;TEAM_TEACHING;Kalkulus I;1;D;false
-Informatika;Senin;15:30;16:20;UPT TIK Lt 3;DSN17;Pemrograman Berorientasi Objek;3;B;true
+Informatika;Senin;15:30;16:20;UPT TIK Lt 3;ADW;Pemrograman Berorientasi Objek;3;B;true
 Sains Data;Senin;16:25;17:15;B.4.04;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
 Sains Data;Senin;16:25;18:50;Pasca 1302;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
-Informatika;Selasa;07:30;09:15;B.4.04;DSN13;Pemrograman Berorientasi Objek;3;D;false
-Informatika;Selasa;07:30;10:10;B4-10;DSN06;Statistika & Probabilitas;1;C;false
-Informatika;Selasa;07:30;09:15;B4-11;DSN03;Metode Numerik;3;C;false
+Informatika;Selasa;07:30;09:15;B.4.04;ARM;Pemrograman Berorientasi Objek;3;D;false
+Informatika;Selasa;07:30;10:10;B4-10;ESR;Statistika & Probabilitas;1;C;false
+Informatika;Selasa;07:30;09:15;B4-11;USM;Metode Numerik;3;C;false
 Sains Data;Selasa;07:30;09:15;Pasca 1301;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
 Informatika;Selasa;07:30;09:15;Pasca 1302;TEAM_TEACHING;Kewirausahaan;7;B1;false
-Informatika;Selasa;07:30;10:10;Pasca 1304;DSN18;Statistika & Probabilitas;1;A;false
-Informatika;Selasa;07:30;10:10;Pasca 1312;DSN08;Basis Data;3;B;false
-Informatika;Selasa;07:30;10:10;UPT TIK Lt 3;DSN01;Kriptografi;5;A;false
-Informatika;Selasa;08:25;10:10;B.4.05;DSN19;Interaksi Manusia & Komputer;5;B;false
+Informatika;Selasa;07:30;10:10;Pasca 1304;RST;Statistika & Probabilitas;1;A;false
+Informatika;Selasa;07:30;10:10;Pasca 1312;BHS;Basis Data;3;B;false
+Informatika;Selasa;07:30;10:10;UPT TIK Lt 3;BHJ;Kriptografi;5;A;false
+Informatika;Selasa;08:25;10:10;B.4.05;RAN;Interaksi Manusia & Komputer;5;B;false
 Sains Data;Selasa;08:25;09:15;B4-12;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
-Informatika;Selasa;09:20;10:10;B.4.04;DSN10;Sistem Digital;1;D;true
+Informatika;Selasa;09:20;10:10;B.4.04;SZD;Sistem Digital;1;D;true
 Informatika;Selasa;09:20;11:05;B4-11;TEAM_TEACHING;Bahasa Indonesia;1;A2;false
-Informatika;Selasa;09:20;10:10;Pasca 1301;DSN13;Pemrograman Berorientasi Objek;3;D;true
+Informatika;Selasa;09:20;10:10;Pasca 1301;ARM;Pemrograman Berorientasi Objek;3;D;true
 Informatika;Selasa;09:20;11:05;Pasca 1302;TEAM_TEACHING;Kewirausahaan;7;B2;false
 Sains Data;Selasa;10:15;13:50;B.4.04;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
 Informatika;Selasa;10:15;12:00;B4-10;TEAM_TEACHING;Bahasa Indonesia;1;B1;false
 Informatika;Selasa;10:15;12:00;B4-12;TEAM_TEACHING;Pendidikan Agama Islam;1;B2;false
-Informatika;Selasa;10:15;11:05;Pasca 1301;DSN08;Basis Data;3;B;true
+Informatika;Selasa;10:15;11:05;Pasca 1301;BHS;Basis Data;3;B;true
 Informatika;Selasa;10:15;12:00;Pasca 1304;TEAM_TEACHING;Pendidikan Pancasila;3;B1;false
 Informatika;Selasa;10:15;12:00;Pasca 1312;TEAM_TEACHING;Kewirausahaan;7;A1;false
 Sains Data;Selasa;11:10;13:50;B.4.05;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
-Informatika;Selasa;11:10;12:00;B4-11;DSN14;Sistem Digital;1;B;true
-Informatika;Selasa;11:10;12:00;Pasca 1301;DSN11;Sistem Operasi;3;D;false
+Informatika;Selasa;11:10;12:00;B4-11;ASF;Sistem Digital;1;B;true
+Informatika;Selasa;11:10;12:00;Pasca 1301;HID;Sistem Operasi;3;D;false
 Informatika;Selasa;11:10;13:50;UPT TIK Lt 4;TEAM_TEACHING;Bahasa Indonesia;1;A1;false
-Informatika;Selasa;13:00;16:20;B4-10;DSN19;Basis Data;3;C;false
+Informatika;Selasa;13:00;16:20;B4-10;RAN;Basis Data;3;C;false
 Informatika;Selasa;13:00;16:20;B4-11;TEAM_TEACHING;Fisika;1;D;false
-Informatika;Selasa;13:00;16:20;B4-12;DSN16;Pengolahan Citra Digital;5;A;false
+Informatika;Selasa;13:00;16:20;B4-12;HPS;Pengolahan Citra Digital;5;A;false
 Informatika;Selasa;13:00;16:20;Pasca 1301;TEAM_TEACHING;Kalkulus I;1;C;false
-Informatika;Selasa;13:00;16:20;Pasca 1304;DSN11;Pengolahan Citra Digital;5;C;false
-Informatika;Selasa;13:00;14:45;Pasca 1312;DSN17;Pemrograman Berorientasi Objek;3;A;false
+Informatika;Selasa;13:00;16:20;Pasca 1304;HID;Pengolahan Citra Digital;5;C;false
+Informatika;Selasa;13:00;14:45;Pasca 1312;ADW;Pemrograman Berorientasi Objek;3;A;false
 Informatika;Selasa;13:00;14:45;UPT TIK Lt 3;TEAM_TEACHING;Kewirausahaan;7;A2;false
 Informatika;Selasa;13:55;17:15;B.4.04;TEAM_TEACHING;Fisika;1;A;false
 Sains Data;Selasa;13:55;17:15;Pasca 1302;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
-Informatika;Selasa;13:55;16:20;UPT TIK Lt 4;DSN01;Konsep Pemrograman;1;B;false
-Informatika;Selasa;15:30;16:20;B.4.05;DSN03;Metode Numerik;3;D;true
+Informatika;Selasa;13:55;16:20;UPT TIK Lt 4;BHJ;Konsep Pemrograman;1;B;false
+Informatika;Selasa;15:30;16:20;B.4.05;USM;Metode Numerik;3;D;true
 Sains Data;Selasa;16:25;18:50;B4-12;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
 Informatika;Selasa;18:00;19:20;Pasca 1304;TEAM_TEACHING;Pendidikan Agama Kristen;1;A;false
 Informatika;Rabu;07:30;09:15;B.4.05;TEAM_TEACHING;Pendidikan Pancasila;3;A1;false
 Informatika;Rabu;07:30;10:10;B4-10;TEAM_TEACHING;Teknologi IoT;7;A;false
-Informatika;Rabu;07:30;08:20;B4-11;DSN14;Olahraga;1;A;false
-Informatika;Rabu;07:30;10:10;B4-12;DSN02;Data Mining;5;B;false
-Informatika;Rabu;07:30;10:10;Pasca 1304;DSN05;Pengolahan Sinyal Digital;5;A;false
+Informatika;Rabu;07:30;08:20;B4-11;ASF;Olahraga;1;A;false
+Informatika;Rabu;07:30;10:10;B4-12;WRT;Data Mining;5;B;false
+Informatika;Rabu;07:30;10:10;Pasca 1304;HDC;Pengolahan Sinyal Digital;5;A;false
 Informatika;Rabu;07:30;10:10;UPT TIK Lt 3;TEAM_TEACHING;Teknologi IoT;7;B;false
-Informatika;Rabu;08:25;10:10;B.4.04;DSN11;Sistem Operasi;3;D;false
-Informatika;Rabu;08:25;10:10;B4-11;DSN03;Metode Numerik;3;B;false
+Informatika;Rabu;08:25;10:10;B.4.04;HID;Sistem Operasi;3;D;false
+Informatika;Rabu;08:25;10:10;B4-11;USM;Metode Numerik;3;B;false
 Informatika;Rabu;08:25;11:05;Pasca 1301;TEAM_TEACHING;Kalkulus I;1;A;false
-Informatika;Rabu;08:25;10:10;Pasca 1312;DSN13;Pemrograman Berorientasi Objek;3;C;false
+Informatika;Rabu;08:25;10:10;Pasca 1312;ARM;Pemrograman Berorientasi Objek;3;C;false
 Sains Data;Rabu;09:20;13:50;Pasca 1302;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
 Sains Data;Rabu;10:15;14:45;B.4.05;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
-Informatika;Rabu;10:15;12:00;B4-10;DSN10;Matematika Diskrit II;3;A;false
-Informatika;Rabu;10:15;13:50;B4-11;DSN19;Basis Data;3;D;false
-Informatika;Rabu;10:15;12:00;B4-12;DSN14;Sistem Digital;1;B;false
-Informatika;Rabu;10:15;12:00;Pasca 1304;DSN11;Sistem Operasi;3;C;false
-Informatika;Rabu;10:15;12:00;Pasca 1312;DSN12;Interaksi Manusia & Komputer;5;C;false
+Informatika;Rabu;10:15;12:00;B4-10;SZD;Matematika Diskrit II;3;A;false
+Informatika;Rabu;10:15;13:50;B4-11;RAN;Basis Data;3;D;false
+Informatika;Rabu;10:15;12:00;B4-12;ASF;Sistem Digital;1;B;false
+Informatika;Rabu;10:15;12:00;Pasca 1304;HID;Sistem Operasi;3;C;false
+Informatika;Rabu;10:15;12:00;Pasca 1312;EPY;Interaksi Manusia & Komputer;5;C;false
 Informatika;Rabu;10:15;12:00;UPT TIK Lt 3;TEAM_TEACHING;Bahasa Indonesia;1;B2;false
 Informatika;Rabu;10:15;12:00;UPT TIK Lt 4;TEAM_TEACHING;Pendidikan Pancasila;3;A2;false
 Sains Data;Rabu;13:00;16:20;B.4.04;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
-Informatika;Rabu;13:00;16:20;B4-10;DSN04;Kecerdasan Komputasional;7;B;false
-Informatika;Rabu;13:00;16:20;B4-12;DSN02;Data Mining;5;C;false
+Informatika;Rabu;13:00;16:20;B4-10;WHT;Kecerdasan Komputasional;7;B;false
+Informatika;Rabu;13:00;16:20;B4-12;WRT;Data Mining;5;C;false
 Informatika;Rabu;13:00;16:20;Pasca 1301;TEAM_TEACHING;Teori Game;5;A;false
-Informatika;Rabu;13:00;16:20;Pasca 1304;DSN18;Statistika & Probabilitas;1;B;false
-Informatika;Rabu;13:00;14:45;Pasca 1312;DSN12;Interaksi Manusia & Komputer;5;D;false
-Informatika;Rabu;13:00;13:50;UPT TIK Lt 4;DSN17;Konsep Pemrograman;1;D;true
-Informatika;Rabu;13:55;16:20;B4-11;DSN03;Metode Numerik;3;D;false
+Informatika;Rabu;13:00;16:20;Pasca 1304;RST;Statistika & Probabilitas;1;B;false
+Informatika;Rabu;13:00;14:45;Pasca 1312;EPY;Interaksi Manusia & Komputer;5;D;false
+Informatika;Rabu;13:00;13:50;UPT TIK Lt 4;ADW;Konsep Pemrograman;1;D;true
+Informatika;Rabu;13:55;16:20;B4-11;USM;Metode Numerik;3;D;false
 Informatika;Rabu;13:55;16:20;UPT TIK Lt 3;TEAM_TEACHING;Pendidikan Agama Islam;1;B1;false
-Informatika;Rabu;13:55;17:15;UPT TIK Lt 4;DSN19;Metode Penelitian;6;A;false
-Informatika;Rabu;15:30;16:20;Pasca 1312;DSN08;Basis Data;3;A;true
+Informatika;Rabu;13:55;17:15;UPT TIK Lt 4;RAN;Metode Penelitian;6;A;false
+Informatika;Rabu;15:30;16:20;Pasca 1312;BHS;Basis Data;3;A;true
 Informatika;Rabu;16:25;18:50;B4-10;TEAM_TEACHING;Pendidikan Agama Katholik;1;A;false
-Informatika;Rabu;16:25;17:15;B4-11;DSN19;Basis Data;3;D;true
+Informatika;Rabu;16:25;17:15;B4-11;RAN;Basis Data;3;D;true
 Sains Data;Rabu;16:25;18:50;B4-12;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
 Sains Data;Rabu;16:25;18:50;Pasca 1304;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
 Sains Data;Kamis;07:30;11:05;B.4.04;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
-Informatika;Kamis;07:30;10:10;B4-10;DSN11;Manajemen Jaringan;5;A;false
-Informatika;Kamis;07:30;09:15;B4-11;DSN10;Sistem Digital;1;D;false
-Informatika;Kamis;07:30;10:10;B4-12;DSN13;Desain & Analisis Algoritma;3;B;false
+Informatika;Kamis;07:30;10:10;B4-10;HID;Manajemen Jaringan;5;A;false
+Informatika;Kamis;07:30;09:15;B4-11;SZD;Sistem Digital;1;D;false
+Informatika;Kamis;07:30;10:10;B4-12;ARM;Desain & Analisis Algoritma;3;B;false
 Sains Data;Kamis;07:30;13:50;Pasca 1301;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
 Informatika;Kamis;07:30;10:10;Pasca 1302;TEAM_TEACHING;Kalkulus I;1;B;false
-Informatika;Kamis;07:30;10:10;Pasca 1304;DSN14;Desain & Analisis Algoritma;3;D;false
-Informatika;Kamis;07:30;10:10;Pasca 1312;DSN16;Pengolahan Citra Digital;5;B;false
-Informatika;Kamis;07:30;08:20;UPT TIK Lt 3;DSN03;Metode Numerik;3;C;false
-Informatika;Kamis;08:25;09:15;B.4.05;DSN12;Sistem Operasi;3;A;true
-Informatika;Kamis;08:25;09:15;UPT TIK Lt 4;DSN19;Basis Data;3;C;true
-Informatika;Kamis;09:20;10:10;B.4.05;DSN03;Metode Numerik;3;A;false
-Informatika;Kamis;09:20;12:00;B4-11;DSN02;Data Mining;5;D;false
+Informatika;Kamis;07:30;10:10;Pasca 1304;ASF;Desain & Analisis Algoritma;3;D;false
+Informatika;Kamis;07:30;10:10;Pasca 1312;HPS;Pengolahan Citra Digital;5;B;false
+Informatika;Kamis;07:30;08:20;UPT TIK Lt 3;USM;Metode Numerik;3;C;false
+Informatika;Kamis;08:25;09:15;B.4.05;EPY;Sistem Operasi;3;A;true
+Informatika;Kamis;08:25;09:15;UPT TIK Lt 4;RAN;Basis Data;3;C;true
+Informatika;Kamis;09:20;10:10;B.4.05;USM;Metode Numerik;3;A;false
+Informatika;Kamis;09:20;12:00;B4-11;WRT;Data Mining;5;D;false
 Sains Data;Kamis;10:15;11:05;B.4.05;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
-Informatika;Kamis;10:15;12:00;B4-10;DSN16;Matematika Diskrit II;3;C;false
-Informatika;Kamis;10:15;12:00;B4-12;DSN10;Matematika Diskrit II;3;B;false
-Informatika;Kamis;10:15;12:00;Pasca 1304;DSN17;Konsep Pemrograman;1;D;false
+Informatika;Kamis;10:15;12:00;B4-10;HPS;Matematika Diskrit II;3;C;false
+Informatika;Kamis;10:15;12:00;B4-12;SZD;Matematika Diskrit II;3;B;false
+Informatika;Kamis;10:15;12:00;Pasca 1304;ADW;Konsep Pemrograman;1;D;false
 Informatika;Kamis;10:15;12:00;Pasca 1312;TEAM_TEACHING;Pendidikan Agama Islam;1;A1;false
 Sains Data;Kamis;13:00;13:50;B.4.04;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
-Informatika;Kamis;13:00;16:20;B.4.05;DSN10;Machine Learning;5;A;false
-Informatika;Kamis;13:00;16:20;B4-10;DSN12;Sistem Terdistribusi;5;C;false
-Informatika;Kamis;13:00;16:20;B4-11;DSN13;Desain & Analisis Algoritma;3;A;false
+Informatika;Kamis;13:00;16:20;B.4.05;SZD;Machine Learning;5;A;false
+Informatika;Kamis;13:00;16:20;B4-10;EPY;Sistem Terdistribusi;5;C;false
+Informatika;Kamis;13:00;16:20;B4-11;ARM;Desain & Analisis Algoritma;3;A;false
 Informatika;Kamis;13:00;14:45;Pasca 1302;TEAM_TEACHING;Pendidikan Agama Islam;1;A2;false
-Informatika;Kamis;13:00;14:45;Pasca 1304;DSN17;Konsep Pemrograman;1;C;false
-Informatika;Kamis;13:00;14:45;Pasca 1312;DSN01;Konsep Pemrograman;1;A;false
-Informatika;Kamis;13:00;16:20;UPT TIK Lt 4;DSN04;Komputasi Biomedik;7;A;false
+Informatika;Kamis;13:00;14:45;Pasca 1304;ADW;Konsep Pemrograman;1;C;false
+Informatika;Kamis;13:00;14:45;Pasca 1312;BHJ;Konsep Pemrograman;1;A;false
+Informatika;Kamis;13:00;16:20;UPT TIK Lt 4;WHT;Komputasi Biomedik;7;A;false
 Informatika;Kamis;13:55;17:15;B4-12;TEAM_TEACHING;Teori Game;5;B;false
-Informatika;Kamis;15:30;17:15;Pasca 1301;DSN16;Matematika Diskrit II;3;D;false
-Informatika;Kamis;15:30;16:20;UPT TIK Lt 3;DSN17;Konsep Pemrograman;1;C;true
+Informatika;Kamis;15:30;17:15;Pasca 1301;HPS;Matematika Diskrit II;3;D;false
+Informatika;Kamis;15:30;16:20;UPT TIK Lt 3;ADW;Konsep Pemrograman;1;C;true
 Sains Data;Kamis;16:25;17:15;B.4.04;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
 Sains Data;Kamis;16:25;18:50;Pasca 1304;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
-Informatika;Jumat;07:30;09:15;B4-10;DSN12;Sistem Operasi;3;A;false
-Informatika;Jumat;07:30;08:20;B4-11;DSN03;Metode Numerik;3;B;true
-Informatika;Jumat;07:30;10:10;Pasca 1301;DSN07;Sistem Terdistribusi;5;B;false
+Informatika;Jumat;07:30;09:15;B4-10;EPY;Sistem Operasi;3;A;false
+Informatika;Jumat;07:30;08:20;B4-11;USM;Metode Numerik;3;B;true
+Informatika;Jumat;07:30;10:10;Pasca 1301;WWD;Sistem Terdistribusi;5;B;false
 Sains Data;Jumat;07:30;09:15;Pasca 1304;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
 Sains Data;Jumat;07:30;10:10;Pasca 1312;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
-Informatika;Jumat;07:30;09:15;UPT TIK Lt 3;DSN09;Etika Profesi;7;A;false
+Informatika;Jumat;07:30;09:15;UPT TIK Lt 3;HST;Etika Profesi;7;A;false
 Informatika;Jumat;07:30;09:15;UPT TIK Lt 4;TEAM_TEACHING;Etika Profesi;7;C;false
 Informatika;Jumat;08:25;11:05;B.4.05;TEAM_TEACHING;Fisika;1;C;false
-Informatika;Jumat;08:25;11:05;B4-12;DSN14;Desain & Analisis Algoritma;3;C;false
+Informatika;Jumat;08:25;11:05;B4-12;ASF;Desain & Analisis Algoritma;3;C;false
 Sains Data;Jumat;09:20;10:10;B.4.04;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
-Informatika;Jumat;09:20;11:05;B4-10;DSN12;Sistem Operasi;3;B;false
-Informatika;Jumat;09:20;11:05;B4-11;DSN01;Riset Operasi;5;A;false
+Informatika;Jumat;09:20;11:05;B4-10;EPY;Sistem Operasi;3;B;false
+Informatika;Jumat;09:20;11:05;B4-11;BHJ;Riset Operasi;5;A;false
 Sains Data;Jumat;09:20;13:50;Pasca 1302;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
-Informatika;Jumat;09:20;13:50;UPT TIK Lt 3;DSN15;Wireless & Mobile Computing;5;A;false
+Informatika;Jumat;09:20;13:50;UPT TIK Lt 3;AWY;Wireless & Mobile Computing;5;A;false
 Informatika;Jumat;09:20;11:05;UPT TIK Lt 4;TEAM_TEACHING;Riset Operasi;5;B;false
 Sains Data;Jumat;10:15;13:50;Pasca 1301;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
 Sains Data;Jumat;13:00;17:15;B.4.04;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
 Sains Data;Jumat;13:00;16:20;B.4.05;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
 Informatika;Jumat;13:00;16:20;B4-10;TEAM_TEACHING;Enterprise Architecture;7;B;false
 Informatika;Jumat;13:00;14:45;B4-11;TEAM_TEACHING;Pendidikan Pancasila;3;B2;false
-Informatika;Jumat;13:00;14:45;B4-12;DSN18;Kapita Selekta Ilmu Komputer;6;A;false
-Informatika;Jumat;13:00;16:20;Pasca 1304;DSN14;Enterprise Architecture;7;A;false
+Informatika;Jumat;13:00;14:45;B4-12;RST;Kapita Selekta Ilmu Komputer;6;A;false
+Informatika;Jumat;13:00;16:20;Pasca 1304;ASF;Enterprise Architecture;7;A;false
 Sains Data;Jumat;13:00;18:50;Pasca 1312;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
-Informatika;Jumat;13:55;14:45;UPT TIK Lt 3;DSN11;Sistem Operasi;3;C;true
+Informatika;Jumat;13:55;14:45;UPT TIK Lt 3;HID;Sistem Operasi;3;C;true
 Sains Data;Jumat;13:55;16:20;UPT TIK Lt 4;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
 Informatika;Jumat;15:30;17:15;B4-11;TEAM_TEACHING;Pendidikan Agama Budha;1;A;false
 Sains Data;Jumat;15:30;18:50;B4-12;TEAM_TEACHING;Perkuliahan S-1 Sains Data;0;Sains Data;false
