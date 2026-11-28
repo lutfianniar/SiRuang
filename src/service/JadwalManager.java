@@ -88,6 +88,32 @@ public class JadwalManager {
         return new ArrayList<>(daftarRuangan);
     }
 
+    /** Salinan akun dosen yang dapat dipilih sebagai pengampu jadwal tetap. */
+    public synchronized List<Pengguna> getDaftarDosen() {
+        List<Pengguna> hasil = new ArrayList<>();
+        for (Pengguna pengguna : daftarUser) {
+            if (PERAN_DOSEN.equalsIgnoreCase(pengguna.getPeran())) {
+                hasil.add(pengguna);
+            }
+        }
+        return hasil;
+    }
+
+    /** Daftar prodi unik dari data pengguna dan template, dengan fallback prodi awal. */
+    public synchronized List<String> getDaftarProdi() {
+        List<String> hasil = new ArrayList<>();
+        for (Pengguna pengguna : daftarUser) tambahProdiUnik(hasil, pengguna.getProdi());
+        for (JadwalTetap template : daftarTemplate) tambahProdiUnik(hasil, template.getProdi());
+        if (hasil.isEmpty()) hasil.add("Informatika");
+        return hasil;
+    }
+
+    private void tambahProdiUnik(List<String> daftar, String prodi) {
+        if (prodi == null || prodi.isBlank() || "-".equals(prodi.trim())) return;
+        for (String ada : daftar) if (ada.equalsIgnoreCase(prodi.trim())) return;
+        daftar.add(prodi.trim());
+    }
+
     /** Salinan daftar seluruh jadwal (semua status). */
     public synchronized List<Jadwal> getDaftarJadwal() {
         return new ArrayList<>(daftarJadwal);
@@ -329,7 +355,8 @@ public class JadwalManager {
     /**
      * Menyaring jadwal. Parameter yang {@code null}/kosong diabaikan ("Semua" juga
      * berarti tanpa filter untuk status). Keyword dicocokkan (tanpa membedakan huruf
-     * besar/kecil) dengan ID jadwal, kegiatan, kode/nama ruangan, dan nama peminjam.
+     * besar/kecil) dengan ID jadwal, kegiatan, semester/kelas jadwal tetap,
+     * kode/nama ruangan, dan nama peminjam.
      * Hasil diurutkan menurut tanggal, jam mulai, lalu ID.
      */
     public synchronized List<Jadwal> filterJadwal(String keyword, LocalDate tanggal, String status) {
@@ -358,7 +385,10 @@ public class JadwalManager {
     }
 
     private boolean cocokKeyword(Jadwal j, String kata) {
-        return j.getIdJadwal().toLowerCase(Locale.ROOT).contains(kata)
+        boolean cocokInformasiSemesterKelas = j instanceof JadwalTetap tetap
+                && tetap.getInfoTambahan().toLowerCase(Locale.ROOT).contains(kata);
+        return cocokInformasiSemesterKelas
+                || j.getIdJadwal().toLowerCase(Locale.ROOT).contains(kata)
                 || j.getKegiatan().toLowerCase(Locale.ROOT).contains(kata)
                 || j.getRuangan().getKodeRuang().toLowerCase(Locale.ROOT).contains(kata)
                 || j.getRuangan().getNamaRuang().toLowerCase(Locale.ROOT).contains(kata)
