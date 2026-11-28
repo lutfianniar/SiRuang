@@ -66,6 +66,7 @@ public class JadwalController {
     private void inisialisasiData() {
         formPanel.setDaftarRuangan(manager.getDaftarRuangan());
         mainView.getRuanganPanel().setDaftarRuangan(manager.getDaftarRuangan());
+        tablePanel.setDaftarProdi(manager.getDaftarProdi());
         manager.perbaruiStatusOtomatis();
         muatUlangTabelSesuaiFilter();
     }

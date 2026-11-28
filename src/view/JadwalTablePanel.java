@@ -2,7 +2,9 @@ package view;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -27,9 +29,11 @@ import model.JadwalTetap;
 
 public class JadwalTablePanel extends VBox {
     private static final DateTimeFormatter FORMAT_TANGGAL = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+    private static final String SEMUA_PRODI = "Semua Prodi";
 
     private final TextField txtKeyword;
     private final DatePicker dpFilterTanggal;
+    private final ComboBox<String> cbFilterProdi;
     private final ComboBox<String> cbFilterStatus;
     private final Button btnCari;
     private final Button btnResetFilter;
@@ -37,6 +41,7 @@ public class JadwalTablePanel extends VBox {
 
     private final TableView<Jadwal> tableJadwal;
     private final ObservableList<Jadwal> dataTabel;
+    private List<Jadwal> cacheHasilFilter = new ArrayList<>();
 
     private Button btnSetujui;
     private Button btnTolak;
@@ -78,7 +83,13 @@ public class JadwalTablePanel extends VBox {
 
         dpFilterTanggal = new DatePicker();
         dpFilterTanggal.setPromptText("Filter Tanggal");
-        dpFilterTanggal.setPrefWidth(145);
+        dpFilterTanggal.setPrefWidth(140);
+
+        cbFilterProdi = new ComboBox<>();
+        cbFilterProdi.getItems().addAll(SEMUA_PRODI, "Informatika", "Sains Data");
+        cbFilterProdi.setValue(SEMUA_PRODI);
+        cbFilterProdi.setPrefWidth(150);
+        cbFilterProdi.setOnAction(e -> terapkanFilterProdi());
 
         cbFilterStatus = new ComboBox<>();
         cbFilterStatus.getItems().addAll(
@@ -91,7 +102,7 @@ public class JadwalTablePanel extends VBox {
                 "Dipindahkan"
         );
         cbFilterStatus.setValue("SEMUA");
-        cbFilterStatus.setPrefWidth(175);
+        cbFilterStatus.setPrefWidth(170);
 
         btnCari = new Button("Cari");
         btnCari.setStyle(
@@ -113,7 +124,9 @@ public class JadwalTablePanel extends VBox {
                 "-fx-cursor: hand;"
         );
 
-        filterBar.getChildren().addAll(txtKeyword, dpFilterTanggal, cbFilterStatus, btnCari, btnResetFilter);
+        filterBar.getChildren().addAll(
+                txtKeyword, dpFilterTanggal, cbFilterProdi, cbFilterStatus, btnCari, btnResetFilter
+        );
 
         dataTabel = FXCollections.observableArrayList();
         tableJadwal = new TableView<>(dataTabel);
@@ -137,10 +150,30 @@ public class JadwalTablePanel extends VBox {
         ));
 
         TableColumn<Jadwal, String> colRuangan = new TableColumn<>("Ruangan");
-        colRuangan.setPrefWidth(110);
+        colRuangan.setPrefWidth(115);
         colRuangan.setCellValueFactory(cell -> new SimpleStringProperty(
                 cell.getValue().getRuangan().getKodeRuang()
         ));
+
+        TableColumn<Jadwal, String> colProdi = new TableColumn<>("Prodi");
+        colProdi.setPrefWidth(125);
+        colProdi.setCellValueFactory(cell -> new SimpleStringProperty(ambilProdiJadwal(cell.getValue())));
+        colProdi.setCellFactory(column -> new TableCell<>() {
+            @Override
+            protected void updateItem(String prodi, boolean empty) {
+                super.updateItem(prodi, empty);
+                if (empty || prodi == null) {
+                    setGraphic(null);
+                    setText(null);
+                    return;
+                }
+                Label badge = new Label(prodi);
+                badge.setPadding(new Insets(3, 8, 3, 8));
+                badge.setStyle(buatStyleBadgeProdi(prodi));
+                setGraphic(badge);
+                setText(null);
+            }
+        });
 
         TableColumn<Jadwal, String> colKegiatan = new TableColumn<>("Mata Kuliah / Kegiatan");
         colKegiatan.setPrefWidth(220);
@@ -154,17 +187,17 @@ public class JadwalTablePanel extends VBox {
         });
 
         TableColumn<Jadwal, String> colSemester = new TableColumn<>("Semester");
-        colSemester.setPrefWidth(78);
+        colSemester.setPrefWidth(75);
         colSemester.setCellValueFactory(cell -> new SimpleStringProperty(
                 cell.getValue() instanceof JadwalTetap tetap ? String.valueOf(tetap.getSemester()) : "—"));
 
         TableColumn<Jadwal, String> colKelas = new TableColumn<>("Kelas");
-        colKelas.setPrefWidth(78);
+        colKelas.setPrefWidth(72);
         colKelas.setCellValueFactory(cell -> new SimpleStringProperty(
                 cell.getValue() instanceof JadwalTetap tetap ? tetap.getKelas() : "—"));
 
         TableColumn<Jadwal, String> colPeminjam = new TableColumn<>("Peminjam / Pengampu");
-        colPeminjam.setPrefWidth(160);
+        colPeminjam.setPrefWidth(165);
         colPeminjam.setCellValueFactory(cell -> new SimpleStringProperty(
                 cell.getValue().getPeminjam().getNama()
         ));
@@ -203,6 +236,7 @@ public class JadwalTablePanel extends VBox {
         tableJadwal.getColumns().add(colTanggal);
         tableJadwal.getColumns().add(colWaktu);
         tableJadwal.getColumns().add(colRuangan);
+        tableJadwal.getColumns().add(colProdi);
         tableJadwal.getColumns().add(colKegiatan);
         tableJadwal.getColumns().add(colSemester);
         tableJadwal.getColumns().add(colKelas);
@@ -238,6 +272,27 @@ public class JadwalTablePanel extends VBox {
         }
 
         getChildren().addAll(headerRow, filterBar, tableJadwal, actionBar);
+    }
+
+    private String ambilProdiJadwal(Jadwal jadwal) {
+        if (jadwal instanceof JadwalTetap tetap) {
+            String prodi = tetap.getProdi();
+            return (prodi == null || prodi.isBlank() || "-".equals(prodi)) ? "—" : prodi;
+        }
+        String prodiPeminjam = jadwal.getPeminjam() == null ? null : jadwal.getPeminjam().getProdi();
+        return (prodiPeminjam == null || prodiPeminjam.isBlank() || "-".equals(prodiPeminjam))
+                ? "Insidental" : prodiPeminjam;
+    }
+
+    private String buatStyleBadgeProdi(String prodi) {
+        String lower = prodi.toLowerCase(Locale.ROOT);
+        if (lower.contains("sains data")) {
+            return "-fx-background-color: #CCFBF1; -fx-text-fill: #0F766E; -fx-background-radius: 10; -fx-font-size: 11px; -fx-font-weight: bold;";
+        }
+        if (lower.contains("informatika")) {
+            return "-fx-background-color: #DBEAFE; -fx-text-fill: #1D4ED8; -fx-background-radius: 10; -fx-font-size: 11px; -fx-font-weight: bold;";
+        }
+        return "-fx-background-color: #F1F5F9; -fx-text-fill: #475569; -fx-background-radius: 10; -fx-font-size: 11px; -fx-font-weight: bold;";
     }
 
     private Button buatTombolAksi(String teks, String warnaHex) {
@@ -293,12 +348,46 @@ public class JadwalTablePanel extends VBox {
                "-fx-font-weight: bold;";
     }
 
+    public void setDaftarProdi(List<String> daftarProdi) {
+        String pilihanSebelumnya = cbFilterProdi.getValue();
+        cbFilterProdi.getItems().clear();
+        cbFilterProdi.getItems().add(SEMUA_PRODI);
+        if (daftarProdi != null) {
+            for (String p : daftarProdi) {
+                if (p != null && !p.isBlank() && !"-".equals(p.trim())
+                        && !"Fakultas".equalsIgnoreCase(p.trim())
+                        && !cbFilterProdi.getItems().contains(p.trim())) {
+                    cbFilterProdi.getItems().add(p.trim());
+                }
+            }
+        }
+        if (pilihanSebelumnya != null && cbFilterProdi.getItems().contains(pilihanSebelumnya)) {
+            cbFilterProdi.setValue(pilihanSebelumnya);
+        } else {
+            cbFilterProdi.setValue(SEMUA_PRODI);
+        }
+    }
+
     public void updateTabel(List<Jadwal> daftar) {
+        this.cacheHasilFilter = new ArrayList<>(daftar);
+        terapkanFilterProdi();
+    }
+
+    private void terapkanFilterProdi() {
         Jadwal terpilihSebelumnya = getSelectedJadwal();
         String idTerpilih = terpilihSebelumnya != null ? terpilihSebelumnya.getIdJadwal() : null;
+        String prodiDicari = cbFilterProdi.getValue();
+        boolean semuaProdi = prodiDicari == null || SEMUA_PRODI.equals(prodiDicari);
 
-        dataTabel.setAll(daftar);
-        lblInfoJumlah.setText("Menampilkan " + daftar.size() + " jadwal");
+        List<Jadwal> tersaring = new ArrayList<>();
+        for (Jadwal j : cacheHasilFilter) {
+            if (semuaProdi || ambilProdiJadwal(j).equalsIgnoreCase(prodiDicari)) {
+                tersaring.add(j);
+            }
+        }
+
+        dataTabel.setAll(tersaring);
+        lblInfoJumlah.setText("Menampilkan " + tersaring.size() + " jadwal");
 
         if (idTerpilih != null) {
             for (int i = 0; i < dataTabel.size(); i++) {
@@ -322,6 +411,10 @@ public class JadwalTablePanel extends VBox {
         return dpFilterTanggal.getValue();
     }
 
+    public String getFilterProdi() {
+        return cbFilterProdi.getValue();
+    }
+
     public String getFilterStatus() {
         return cbFilterStatus.getValue();
     }
@@ -329,6 +422,7 @@ public class JadwalTablePanel extends VBox {
     public void resetFilter() {
         txtKeyword.clear();
         dpFilterTanggal.setValue(null);
+        cbFilterProdi.setValue(SEMUA_PRODI);
         cbFilterStatus.setValue("SEMUA");
     }
 
@@ -338,6 +432,10 @@ public class JadwalTablePanel extends VBox {
 
     public DatePicker getDpFilterTanggal() {
         return dpFilterTanggal;
+    }
+
+    public ComboBox<String> getCbFilterProdi() {
+        return cbFilterProdi;
     }
 
     public ComboBox<String> getCbFilterStatus() {
