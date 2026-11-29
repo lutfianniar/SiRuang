@@ -34,7 +34,7 @@ public class WindowFrame extends VBox {
         this.stage = stage;
         getStyleClass().add("window-frame");
 
-        ImageView logo = buatLogo("logo3-siruang.jpg", 22);
+        ImageView logo = buatLogo("/assets/logo2-siruang.jpg", 22);
         Node mark = logo == null ? new Label("SiR") : logo;
         if (mark instanceof Label fallback) fallback.getStyleClass().add("window-brand-mark");
         Label title = new Label("SiRuang");

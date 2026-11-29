@@ -63,49 +63,61 @@ Aplikasi menggunakan penyimpanan lokal berbasis CSV sehingga tidak memerlukan in
 
 ## 4. Struktur Direktori
 
+## 4. Struktur Direktori
 ```text
 SiRuang/
-├── README.md
-├── .gitignore
+├── .vscode/
+│   ├── launch.json
+│   └── settings.json
 ├── data/
-│   ├── users.csv
-│   ├── ruangan.csv
 │   ├── jadwal_tetap.csv
+│   ├── ruangan.csv
+│   ├── users.csv
 │   └── jadwal.csv              # otomatis dibuat saat runtime (diabaikan Git)
-│
-└── src/
-    ├── Main.java
-    ├── exception/
-    │   ├── JadwalBentrokException.java
-    │   └── KapasitasException.java
-    ├── model/
-    │   ├── Ruangan.java
-    │   ├── RuangKelas.java
-    │   ├── LabKomputer.java
-    │   ├── RuangRapat.java
-    │   ├── Pengguna.java
-    │   ├── Dosen.java
-    │   ├── Mahasiswa.java
-    │   ├── Admin.java
-    │   ├── Jadwal.java
-    │   ├── JadwalTetap.java
-    │   └── JadwalInsidental.java
-    ├── service/
-    │   ├── FileHandler.java
-    │   ├── JadwalManager.java
-    │   └── StatusUpdaterTask.java
-    ├── controller/
-    │   ├── AuthController.java
-    │   └── JadwalController.java
-    └── view/
-        ├── LoginView.java
-        ├── MainView.java
-        ├── FormPanel.java
-        ├── JadwalTablePanel.java
-        ├── RuanganPanel.java
-        ├── PenggunaPanel.java
-        └── ...
-```
+├── src/
+│   ├── controller/
+│   │   ├── AuthController.java
+│   │   └── JadwalController.java
+│   ├── exception/
+│   │   ├── JadwalBentrokException.java
+│   │   └── KapasitasException.java
+│   ├── model/
+│   │   ├── Admin.java
+│   │   ├── Dosen.java
+│   │   ├── Jadwal.java
+│   │   ├── JadwalInsidental.java
+│   │   ├── JadwalTetap.java
+│   │   ├── LabKomputer.java
+│   │   ├── Mahasiswa.java
+│   │   ├── Pengguna.java
+│   │   ├── Ruangan.java
+│   │   ├── RuangKelas.java
+│   │   └── RuangRapat.java
+│   ├── service/
+│   │   ├── FileHandler.java
+│   │   ├── JadwalManager.java
+│   │   └── StatusUpdaterTask.java
+│   ├── view/
+│   │   ├── AvailabilityPanel.java
+│   │   ├── DashboardPanel.java
+│   │   ├── FormPanel.java
+│   │   ├── JadwalTablePanel.java
+│   │   ├── JadwalTetapPanel.java
+│   │   ├── LoginView.java
+│   │   ├── MainView.java
+│   │   ├── ModernDialog.java
+│   │   ├── PenggunaPanel.java
+│   │   ├── ProfilPanel.java
+│   │   ├── RiwayatPanel.java
+│   │   ├── RuanganPanel.java
+│   │   ├── siruang.css
+│   │   └── WindowFrame.java
+│   ├── assets/
+│   │   ├── logo2-siruang.jpg
+│   │   └── logo3-siruang.jpg
+│   └── Main.java
+├── .gitignore
+└── README.md
 
 **Keterangan:**
 - `data/`: Menyimpan data master dan transaksi dalam format CSV (`jadwal.csv` serta `arsip_jadwal_*.csv` dihasilkan otomatis saat aplikasi berjalan dan dikecualikan dari pelacakan Git melalui `.gitignore`).

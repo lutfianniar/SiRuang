@@ -121,7 +121,7 @@ public class MainView extends BorderPane {
         lblFakultas = new Label("FATISDA  •  UNS");
         lblFakultas.setStyle("-fx-text-fill: #64748B; -fx-font-size: 11px; -fx-font-weight: bold;");
         brandDetails = new VBox(3, lblBrand, lblFakultas);
-        ImageView logoSidebar = buatLogo("logo3-siruang.jpg", 52);
+        ImageView logoSidebar = buatLogo("/assets/logo3-siruang.jpg", 52);
         brand = new HBox(10, logoSidebar, brandDetails);
         brand.setAlignment(Pos.CENTER_LEFT);
         brand.setPadding(new Insets(4, 10, 22, 10));
