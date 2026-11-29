@@ -143,6 +143,9 @@ public class RuanganPanel extends VBox {
         tipe.setStyle("-fx-background-color: #EFF6FF; -fx-text-fill: #1D4ED8; -fx-padding: 4 8; -fx-background-radius: 10; -fx-font-size: 10px; -fx-font-weight: bold;");
         Label kapasitas = new Label("Kapasitas " + ruang.getKapasitas() + " orang");
         kapasitas.setStyle("-fx-text-fill: #475569; -fx-font-size: 12px;");
+        Label aturan = new Label(ruang.getKeteranganOperasional());
+        aturan.setWrapText(true);
+        aturan.setStyle("-fx-text-fill: #1D4ED8; -fx-font-size: 11px; -fx-font-weight: bold;");
         String fasilitas = ruang.getDetailFasilitas();
         if (fasilitas == null || fasilitas.isBlank() || "-".equals(fasilitas.trim())) {
             fasilitas = "Tidak ada fasilitas khusus tercatat.";
@@ -151,17 +154,28 @@ public class RuanganPanel extends VBox {
         detail.setWrapText(true);
         detail.setMinHeight(40);
         detail.setStyle("-fx-text-fill: #64748B; -fx-font-size: 11px;");
-        Label status = new Label("Ketersediaan dicek berdasarkan tanggal dan waktu");
+        Label status = new Label(ruang.perluIzinSatpam()
+                ? "Pengajuan langsung tidak tersedia"
+                : "Ketersediaan dicek berdasarkan tanggal dan waktu");
         status.setWrapText(true);
         status.setStyle("-fx-text-fill: #64748B; -fx-font-size: 10px;");
         Button pilih = new Button("Pilih Ruangan");
         pilih.setMaxWidth(Double.MAX_VALUE);
         pilih.setStyle("-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 7; -fx-padding: 9;");
+        if (ruang.perluIzinSatpam()) {
+            pilih.setText("Perlu Izin Satpam");
+            pilih.setDisable(true);
+            pilih.setStyle("-fx-background-color: #E2E8F0; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-background-radius: 7; -fx-padding: 9;");
+        }
         pilih.setOnAction(e -> {
             if (aksiPilih != null) aksiPilih.accept(ruang);
         });
 
-        VBox card = new VBox(10, kode, nama, tipe, kapasitas, detail, status, pilih);
+        VBox card = new VBox(10, kode, nama, tipe, kapasitas);
+        if (!ruang.getKeteranganOperasional().isEmpty()) {
+            card.getChildren().add(aturan);
+        }
+        card.getChildren().addAll(detail, status, pilih);
         if (isAdmin) {
             Button edit = new Button("Ubah detail");
             edit.setMaxWidth(Double.MAX_VALUE);

@@ -218,8 +218,11 @@ public class FormPanel extends VBox {
     }
 
     public void setDaftarRuangan(List<Ruangan> daftar) {
-        cbRuangan.getItems().setAll(daftar);
-        if (!daftar.isEmpty()) {
+        List<Ruangan> dapatDipinjam = daftar.stream()
+                .filter(Ruangan::bolehDipinjam)
+                .toList();
+        cbRuangan.getItems().setAll(dapatDipinjam);
+        if (!dapatDipinjam.isEmpty()) {
             cbRuangan.getSelectionModel().selectFirst();
         }
         perbaruiInfoRuangan();

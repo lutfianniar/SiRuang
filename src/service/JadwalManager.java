@@ -10,9 +10,6 @@ import model.Pengguna;
 import model.RuangKelas;
 import model.RuangRapat;
 import model.Ruangan;
-import model.Admin;
-import model.Dosen;
-import model.Mahasiswa;
 
 import java.io.File;
 import java.io.IOException;
@@ -335,6 +332,14 @@ public class JadwalManager {
         }
 
         Ruangan ruangan = baru.getRuangan();
+        if (!ruangan.bolehDipinjam()) {
+            throw new JadwalBentrokException("Peminjaman ruang " + ruangan.getKodeRuang()
+                    + " tidak dapat diajukan melalui aplikasi karena memerlukan izin Satpam.");
+        }
+        if (!ruangan.bolehDigunakanPada(baru.getTanggal())) {
+            throw new JadwalBentrokException("Ruang " + ruangan.getKodeRuang()
+                    + " hanya dapat digunakan pada hari Rabu.");
+        }
         if (baru.getJumlahPeserta() > ruangan.getKapasitas()) {
             throw new KapasitasException("Jumlah peserta (" + baru.getJumlahPeserta()
                     + ") melebihi kapasitas ruangan " + ruangan.getKodeRuang()
@@ -434,6 +439,12 @@ public class JadwalManager {
                 || jenisRuang.trim().equalsIgnoreCase("SEMUA");
 
         for (Ruangan r : daftarRuangan) {
+            if (!r.bolehDipinjam()) {
+                continue;
+            }
+            if (!r.bolehDigunakanPada(tanggal)) {
+                continue;
+            }
             if (r.getKapasitas() < minKapasitas) {
                 continue;
             }
@@ -513,6 +524,14 @@ public class JadwalManager {
         }
 
         if (disetujui) {
+            if (!j.getRuangan().bolehDipinjam()) {
+                throw new IllegalStateException("Peminjaman ruang " + j.getRuangan().getKodeRuang()
+                        + " tidak dapat disetujui melalui aplikasi karena memerlukan izin Satpam.");
+            }
+            if (!j.getRuangan().bolehDigunakanPada(j.getTanggal())) {
+                throw new IllegalStateException("Ruang " + j.getRuangan().getKodeRuang()
+                        + " hanya dapat digunakan pada hari Rabu.");
+            }
             j.setStatus(Jadwal.STATUS_TERJADWAL);
             if (catatan != null && !catatan.trim().isEmpty()) {
                 j.setCatatanAdmin(catatan.trim());
@@ -869,6 +888,10 @@ public class JadwalManager {
         if (ruangan == null) {
             throw new IllegalArgumentException("Ruangan jadwal tetap tidak terdaftar.");
         }
+        if (!ruangan.bolehDigunakanPada(templateBaru.getTanggal())) {
+            throw new IllegalArgumentException("Ruang " + ruangan.getKodeRuang()
+                    + " hanya dapat digunakan pada hari Rabu.");
+        }
         if (!templateBaru.getJamSelesai().isAfter(templateBaru.getJamMulai())) {
             throw new JadwalBentrokException("Jam selesai harus setelah jam mulai.");
         }
@@ -1008,6 +1031,12 @@ public class JadwalManager {
             if (!t.getProdi().equalsIgnoreCase(prodi)) {
                 System.err.println("[JadwalManager] Baris impor dilewati (prodi " + t.getProdi()
                         + " bukan " + prodi + "): " + deskripsiTemplate(t));
+                continue;
+            }
+            if (!t.getRuangan().bolehDigunakanPada(t.getTanggal())) {
+                System.err.println("[JadwalManager] Baris impor dilewati (ruangan "
+                        + t.getRuangan().getKodeRuang() + " hanya dapat digunakan pada hari Rabu): "
+                        + deskripsiTemplate(t));
                 continue;
             }
             JadwalTetap tabrakan = cariTemplateBentrok(dasar, t);

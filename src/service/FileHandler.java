@@ -613,6 +613,10 @@ public class FileHandler {
 
         List<Kemunculan> semua = new ArrayList<>();
         for (JadwalTetap t : templates) {
+            if (t.getRuangan() == null
+                    || !t.getRuangan().bolehDigunakanPada(t.getTanggal())) {
+                continue;
+            }
             for (int pekan = 0; pekan < jumlahPekan; pekan++) {
                 LocalDate tanggal = tglMulai
                         .plusWeeks(pekan)
