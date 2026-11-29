@@ -1,6 +1,6 @@
 package model;
 
-/** Laboratorium komputer dengan spesifikasi PC tertentu. */
+/** Laboratorium komputer dengan fasilitas/spesifikasi PC tertentu. */
 public class LabKomputer extends Ruangan {
 
     private String spesifikasiPC;
@@ -25,6 +25,9 @@ public class LabKomputer extends Ruangan {
 
     @Override
     public String getDetailFasilitas() {
-        return "Spesifikasi PC: " + spesifikasiPC;
+        if (spesifikasiPC == null || spesifikasiPC.isBlank() || "-".equals(spesifikasiPC.trim())) {
+            return "-";
+        }
+        return "Fasilitas: " + spesifikasiPC;
     }
 }

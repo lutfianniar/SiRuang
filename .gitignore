@@ -22,3 +22,7 @@ target/
 # Log and temporary files
 *.log
 *.tmp
+
+# Data transaksi & arsip jadwal (auto-generated saat runtime)
+data/jadwal.csv
+data/arsip_jadwal_*.csv

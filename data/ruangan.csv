@@ -1,14 +1,14 @@
 JENIS;KODE;NAMA;KAPASITAS;ATRIBUT_KHUSUS
-KELAS;B4-10;Ruang Kelas B4-10;40;true
-KELAS;B4-11;Ruang Kelas B4-11;40;true
-KELAS;B4-12;Ruang Kelas B4-12;40;true
-KELAS;Pasca 1301;Ruang Kelas Pasca 1301;40;true
-KELAS;Pasca 1302;Ruang Kelas Pasca 1302;40;true
-KELAS;Pasca 1304;Ruang Kelas Pasca 1304;40;true
-KELAS;Pasca 1312;Ruang Kelas Pasca 1312;40;true
-KELAS;Pasca 01;Ruang Kelas Pasca 01;40;true
-KELAS;Pasca 02;Ruang Kelas Pasca 02;40;true
-KELAS;R. 5402;Ruang Kelas 5402;40;true
+KELAS;B4-10;Ruang Kelas B4-10;40;Interactive Flat Panel, AC, Papan Tulis
+KELAS;B4-11;Ruang Kelas B4-11;40;Interactive Flat Panel, AC, Papan Tulis
+KELAS;B4-12;Ruang Kelas B4-12;40;Interactive Flat Panel, AC, Papan Tulis
+KELAS;Pasca 1301;Ruang Kelas Pasca 1301;40;Interactive Flat Panel, AC, Papan Tulis
+KELAS;Pasca 1302;Ruang Kelas Pasca 1302;40;Interactive Flat Panel, AC, Papan Tulis
+KELAS;Pasca 1304;Ruang Kelas Pasca 1304;40;Interactive Flat Panel, AC, Papan Tulis
+KELAS;Pasca 1312;Ruang Kelas Pasca 1312;40;Interactive Flat Panel, AC, Papan Tulis
+KELAS;Pasca 01;Ruang Kelas Pasca 01;40;Interactive Flat Panel, AC, Papan Tulis
+KELAS;Pasca 02;Ruang Kelas Pasca 02;40;Interactive Flat Panel, AC, Papan Tulis
+KELAS;R. 5402;Ruang Kelas 5402 (FT);40;Interactive Flat Panel, AC, Papan Tulis
 LAB;B.4.04;Lab. Dasar Informatika 1;40;PC Standar Lab
 LAB;B.4.05;Lab. Dasar Informatika 2;40;PC Standar Lab
 LAB;UPT TIK Lt 3;Lab. UPT TIK Lantai 3;80;PC Standar Lab

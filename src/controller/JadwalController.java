@@ -276,7 +276,7 @@ public class JadwalController {
         TextField atribut = new TextField(ruang == null ? "" : atributRuangan(ruang));
         jenis.setDisable(ruang != null);
         kode.setDisable(ruang != null);
-        atribut.setPromptText("Proyektor true/false atau fasilitas/spesifikasi");
+        atribut.setPromptText("Contoh: Interactive Flat Panel (IFP), AC, Papan Tulis / Spesifikasi PC");
         grid.addRow(0, new Label("Kode ruang"), kode);
         grid.addRow(1, new Label("Nama ruang"), nama);
         grid.addRow(2, new Label("Jenis"), jenis);
@@ -298,20 +298,15 @@ public class JadwalController {
                 kapasitas.getText().trim(), atribut.getText().trim()};
         try {
             int jumlah = Integer.parseInt(data[3]);
-            String atributNilai = data[4];
-            if ("KELAS".equals(data[2])) {
-                if (ruang == null && atributNilai.isBlank()) atributNilai = "false";
-                if ("ada".equalsIgnoreCase(atributNilai)) atributNilai = "true";
-                if ("tidak ada".equalsIgnoreCase(atributNilai)) atributNilai = "false";
-            }
+            String fasilitas = data[4].isBlank() ? "-" : data[4];
             if (ruang == null) {
                 Ruangan baru = switch (data[2]) {
-                    case "LAB" -> new LabKomputer(data[0], data[1], jumlah, atributNilai.isBlank() ? "-" : atributNilai);
-                    default -> new RuangKelas(data[0], data[1], jumlah, Boolean.parseBoolean(atributNilai));
+                    case "LAB" -> new LabKomputer(data[0], data[1], jumlah, fasilitas);
+                    default -> new RuangKelas(data[0], data[1], jumlah, fasilitas);
                 };
                 manager.tambahRuangan(baru);
             } else {
-                manager.editRuangan(data[0], data[1], jumlah, atributNilai);
+                manager.editRuangan(data[0], data[1], jumlah, fasilitas);
             }
             perbaruiDataRuangan();
         } catch (NumberFormatException ex) {
@@ -322,7 +317,7 @@ public class JadwalController {
     }
 
     private String atributRuangan(Ruangan ruang) {
-        if (ruang instanceof RuangKelas kelas) return kelas.isAdaProyektor() ? "true" : "false";
+        if (ruang instanceof RuangKelas kelas) return kelas.getFasilitasKelas();
         if (ruang instanceof LabKomputer lab) return lab.getSpesifikasiPC();
         if (ruang instanceof RuangRapat rapat) return rapat.getFasilitasRapat();
         return "-";

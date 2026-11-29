@@ -1,21 +1,21 @@
 package model;
 
-/** Ruang kelas reguler, dengan atau tanpa proyektor. */
+/** Ruang kelas reguler dengan daftar fasilitas tertentu. */
 public class RuangKelas extends Ruangan {
 
-    private boolean adaProyektor;
+    private String fasilitasKelas;
 
-    public RuangKelas(String kodeRuang, String namaRuang, int kapasitas, boolean adaProyektor) {
+    public RuangKelas(String kodeRuang, String namaRuang, int kapasitas, String fasilitasKelas) {
         super(kodeRuang, namaRuang, kapasitas);
-        this.adaProyektor = adaProyektor;
+        this.fasilitasKelas = fasilitasKelas;
     }
 
-    public boolean isAdaProyektor() {
-        return adaProyektor;
+    public String getFasilitasKelas() {
+        return fasilitasKelas;
     }
 
-    public void setAdaProyektor(boolean adaProyektor) {
-        this.adaProyektor = adaProyektor;
+    public void setFasilitasKelas(String fasilitasKelas) {
+        this.fasilitasKelas = fasilitasKelas;
     }
 
     @Override
@@ -25,6 +25,9 @@ public class RuangKelas extends Ruangan {
 
     @Override
     public String getDetailFasilitas() {
-        return "Proyektor: " + (adaProyektor ? "Ada" : "Tidak ada");
+        if (fasilitasKelas == null || fasilitasKelas.isBlank() || "-".equals(fasilitasKelas.trim())) {
+            return "-";
+        }
+        return "Fasilitas: " + fasilitasKelas;
     }
 }

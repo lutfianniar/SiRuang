@@ -125,7 +125,9 @@ public class FileHandler {
 
                 switch (jenis) {
                     case "KELAS":
-                        hasil.add(new RuangKelas(kode, nama, kapasitas, Boolean.parseBoolean(atribut)));
+                        String fasilitasKelas = "true".equalsIgnoreCase(atribut) ? "Interactive Flat Panel (IFP)"
+                                : ("false".equalsIgnoreCase(atribut) ? "-" : atribut);
+                        hasil.add(new RuangKelas(kode, nama, kapasitas, fasilitasKelas));
                         break;
                     case "LAB":
                         hasil.add(new LabKomputer(kode, nama, kapasitas, atribut));
@@ -155,7 +157,7 @@ public class FileHandler {
             for (Ruangan r : daftarRuangan) {
                 String atribut;
                 if (r instanceof RuangKelas) {
-                    atribut = String.valueOf(((RuangKelas) r).isAdaProyektor());
+                    atribut = ((RuangKelas) r).getFasilitasKelas();
                 } else if (r instanceof LabKomputer) {
                     atribut = ((LabKomputer) r).getSpesifikasiPC();
                 } else if (r instanceof RuangRapat) {

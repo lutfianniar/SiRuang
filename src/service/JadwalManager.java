@@ -746,47 +746,22 @@ public class JadwalManager {
         }
         String atribut = (atributKhususBaru == null || atributKhususBaru.trim().isEmpty())
                 ? "-" : atributKhususBaru.trim();
-        Boolean proyektorBaru = null;
-        if (r instanceof RuangKelas) {
-            if (atribut.equalsIgnoreCase("true")) {
-                proyektorBaru = Boolean.TRUE;
-            } else if (atribut.equalsIgnoreCase("false")) {
-                proyektorBaru = Boolean.FALSE;
-            } else {
-                throw new IllegalArgumentException(
-                        "Atribut ruang kelas harus \"true\" atau \"false\" (ada proyektor).");
-            }
-        }
 
         String namaLama = r.getNamaRuang();
         int kapasitasLama = r.getKapasitas();
         String atributLama = atributSaatIni(r);
-        terapkanEditRuangan(r, namaBaru.trim(), kapasitasBaru, atribut, proyektorBaru);
+        terapkanEditRuangan(r, namaBaru.trim(), kapasitasBaru, atribut);
         try {
             fileHandler.saveRuangan(daftarRuangan);
         } catch (UncheckedIOException e) {
-            terapkanEditRuangan(r, namaLama, kapasitasLama, atributLama,
-                    (r instanceof RuangKelas) ? Boolean.valueOf(atributLama) : null);
+            terapkanEditRuangan(r, namaLama, kapasitasLama, atributLama);
             throw e;
-        }
-    }
-
-    private void terapkanEditRuangan(Ruangan r, String nama, int kapasitas, String atribut,
-                                     Boolean proyektor) {
-        r.setNamaRuang(nama);
-        r.setKapasitas(kapasitas);
-        if (r instanceof RuangKelas) {
-            ((RuangKelas) r).setAdaProyektor(proyektor);
-        } else if (r instanceof LabKomputer) {
-            ((LabKomputer) r).setSpesifikasiPC(atribut);
-        } else if (r instanceof RuangRapat) {
-            ((RuangRapat) r).setFasilitasRapat(atribut);
         }
     }
 
     private String atributSaatIni(Ruangan r) {
         if (r instanceof RuangKelas) {
-            return String.valueOf(((RuangKelas) r).isAdaProyektor());
+            return ((RuangKelas) r).getFasilitasKelas();
         }
         if (r instanceof LabKomputer) {
             return ((LabKomputer) r).getSpesifikasiPC();
@@ -795,6 +770,18 @@ public class JadwalManager {
             return ((RuangRapat) r).getFasilitasRapat();
         }
         return "-";
+    }
+
+    private void terapkanEditRuangan(Ruangan r, String nama, int kapasitas, String atribut) {
+        r.setNamaRuang(nama);
+        r.setKapasitas(kapasitas);
+        if (r instanceof RuangKelas) {
+            ((RuangKelas) r).setFasilitasKelas(atribut);
+        } else if (r instanceof LabKomputer) {
+            ((LabKomputer) r).setSpesifikasiPC(atribut);
+        } else if (r instanceof RuangRapat) {
+            ((RuangRapat) r).setFasilitasRapat(atribut);
+        }
     }
 
     /**
