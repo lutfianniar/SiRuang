@@ -3,18 +3,19 @@
 
 SiRuang merupakan aplikasi desktop berbasis Java dan JavaFX yang dirancang untuk membantu pengelolaan jadwal dan peminjaman ruangan di lingkungan Fakultas Teknologi Informasi dan Sains Data (FATISDA), Universitas Sebelas Maret. Aplikasi ini bertujuan menggantikan pengelolaan jadwal secara manual menggunakan spreadsheet menjadi sistem yang lebih terstruktur, praktis, dan terintegrasi.
 
-Melalui SiRuang, mahasiswa, dosen, dan admin dapat mengajukan peminjaman ruangan, mencari ruangan kosong, mengatur perpindahan jadwal perkuliahan, serta memantau status penggunaan ruangan. Sistem dilengkapi validasi otomatis untuk mengurangi risiko bentrok jadwal.
+Melalui SiRuang, mahasiswa, dosen, dan admin dapat mengajukan peminjaman ruangan, mencari ruangan kosong, mengatur perpindahan jadwal perkuliahan lintas program studi, serta memantau status penggunaan ruangan secara otomatis dengan validasi anti-bentrok.
 
 ---
 
 ## 1. Fitur Utama
 
-1. **Autentikasi dan Hak Akses:** Terdapat tiga jenis pengguna, yaitu mahasiswa, dosen, dan admin dengan hak akses berbeda sesuai perannya.
-2. **Validasi Jadwal Otomatis:** Memeriksa bentrok jadwal, kapasitas ruangan, tanggal peminjaman, dan batas durasi kegiatan.
-3. **Pencarian Ruangan Kosong:** Memungkinkan pengguna mencari ruangan berdasarkan tanggal, waktu, kapasitas, dan jenis ruangan.
-4. **Perpindahan Jadwal (*Reschedule*):** Memungkinkan mahasiswa dan dosen mengajukan perubahan waktu atau ruangan perkuliahan.
-5. **Pelacakan Status Otomatis:** Menggunakan *multithreading* untuk memperbarui status jadwal menjadi `Terjadwal`, `Berlangsung`, atau `Selesai`.
-6. **Generate Jadwal Semester:** Admin dapat membuat jadwal semester baru menggunakan template CSV serta mengarsipkan jadwal sebelumnya.
+1. **Autentikasi dan Hak Akses:** Tiga peran pengguna (**Mahasiswa**, **Dosen**, dan **Admin**) dengan hak akses dan tampilan dashboard yang disesuaikan perannya, dilengkapi penyimpanan kata sandi berbasis hash SHA-256.
+2. **Validasi Jadwal Otomatis:** Memeriksa bentrok ruangan dan waktu, kapasitas ruangan, tanggal peminjaman (menonaktifkan tanggal lampau), serta batas durasi kegiatan.
+3. **Pencarian & Katalog Ruangan:** Katalog ruangan berbentuk kartu lengkap dengan informasi jenis, kapasitas, dan daftar fasilitas (*Interactive Flat Panel (IFP)*, AC, papan tulis, maupun spesifikasi PC lab), serta filter berdasarkan tanggal, waktu, kapasitas, dan tipe ruangan.
+4. **Jadwal Lintas Prodi & Filter Berlapis:** Mendukung jadwal perkuliahan **Informatika** dan **Sains Data** pada ruangan bersama dengan *badge* identitas prodi serta filter dropdown berdasarkan **Prodi**, **Semester**, **Kelas**, **Status**, **Tanggal**, dan kata kunci.
+5. **Perpindahan Jadwal (*Reschedule*):** Memungkinkan mahasiswa dan dosen mengajukan perubahan waktu atau ruangan perkuliahan dengan keterkaitan riwayat jadwal asal dan pengganti.
+6. **Pelacakan Status Otomatis:** Menggunakan *multithreading* di latar belakang untuk memperbarui status jadwal secara berkala menjadi `Terjadwal`, `Berlangsung`, atau `Selesai`.
+7. **Manajemen Master Data & Generate Semester (Admin):** Admin dapat mengelola data ruangan, akun pengguna (**Kelola Pengguna**), template jadwal kuliah per prodi (termasuk impor CSV), serta membangkitkan jadwal semester baru disertai pengarsipan jadwal sebelumnya.
 
 ### Aturan Peminjaman
 
@@ -24,7 +25,7 @@ Melalui SiRuang, mahasiswa, dosen, dan admin dapat mengajukan peminjaman ruangan
 | Rapat Organisasi | 5 jam |
 | Kegiatan/Seminar Organisasi | 12 jam |
 
-Kapasitas maksimal ruangan adalah 40 orang dan tanggal peminjaman tidak boleh melewati tanggal yang sudah berlalu.
+Jumlah peserta tidak boleh melebihi kapasitas ruangan yang dipilih (hingga 80 orang) dan tanggal peminjaman tidak boleh melewati tanggal yang sudah berlalu.
 
 ---
 
@@ -34,13 +35,14 @@ Kapasitas maksimal ruangan adalah 40 orang dan tanggal peminjaman tidak boleh me
 |---|---|
 | Java JDK 17/21 | Bahasa pemrograman |
 | JavaFX | Antarmuka aplikasi desktop |
-| Java IO | Pengelolaan file CSV |
-| CSV | Penyimpanan data |
-| Java Collections | Pengelolaan kumpulan objek |
-| Multithreading | Pembaruan status otomatis |
-| MVC | Struktur arsitektur aplikasi |
+| Java IO | Pengelolaan pembacaan dan penulisan file CSV |
+| CSV | Penyimpanan data lokal |
+| Java Collections | Pengelolaan kumpulan objek (`List`, `Set`, `Map`) |
+| Multithreading | Pembaruan status jadwal otomatis di latar belakang |
+| SHA-256 (`MessageDigest`) | Hashing kata sandi pengguna |
+| MVC | Struktur pemisahan model, tampilan, kontroler, dan layanan |
 
-Aplikasi menggunakan penyimpanan lokal berbasis CSV sehingga tidak memerlukan database eksternal.
+Aplikasi menggunakan penyimpanan lokal berbasis CSV sehingga tidak memerlukan instalasi database eksternal untuk dijalankan.
 
 ---
 
@@ -49,13 +51,13 @@ Aplikasi menggunakan penyimpanan lokal berbasis CSV sehingga tidak memerlukan da
 | Konsep | Implementasi |
 |---|---|
 | Abstraction | Class abstrak `Ruangan`, `Pengguna`, dan `Jadwal`. |
-| Inheritance | Class turunan seperti `Dosen`, `Mahasiswa`, dan `RuangKelas`. |
-| Polymorphism | Penggunaan *method overriding* pada subclass. |
-| Encapsulation | Atribut `private` dengan getter dan setter. |
-| Exception Handling | Custom exception untuk menangani kesalahan peminjaman. |
-| Collections & Generics | Penggunaan `List` untuk mengelola objek. |
-| Java IO | Membaca dan menulis data CSV. |
-| Multithreading | Memperbarui status jadwal secara otomatis. |
+| Inheritance | Class turunan seperti `Dosen`, `Mahasiswa`, `Admin`, `RuangKelas`, `LabKomputer`, `RuangRapat`, `JadwalTetap`, dan `JadwalInsidental`. |
+| Polymorphism | Penggunaan *method overriding* pada subclass (seperti `getDetailFasilitas()`, `getJenisRuangan()`, dan detail jadwal). |
+| Encapsulation | Atribut `private` dengan metode getter dan setter yang tervalidasi. |
+| Exception Handling | Custom exception (`JadwalBentrokException`, `KapasitasException`) untuk menangani kesalahan peminjaman. |
+| Collections & Generics | Penggunaan `List`, `ArrayList`, dan `TreeSet` untuk pengelolaan serta penyaringan data objek. |
+| Java IO | Membaca, menulis, mengimpor, dan mengarsipkan data CSV. |
+| Multithreading | Memperbarui status jadwal secara otomatis melalui `StatusUpdaterTask`. |
 
 ---
 
@@ -64,11 +66,12 @@ Aplikasi menggunakan penyimpanan lokal berbasis CSV sehingga tidak memerlukan da
 ```text
 SiRuang/
 ├── README.md
+├── .gitignore
 ├── data/
 │   ├── users.csv
 │   ├── ruangan.csv
 │   ├── jadwal_tetap.csv
-│   └── jadwal.csv
+│   └── jadwal.csv              # otomatis dibuat saat runtime (diabaikan Git)
 │
 └── src/
     ├── Main.java
@@ -98,65 +101,64 @@ SiRuang/
         ├── LoginView.java
         ├── MainView.java
         ├── FormPanel.java
-        └── JadwalTablePanel.java
+        ├── JadwalTablePanel.java
+        ├── RuanganPanel.java
+        ├── PenggunaPanel.java
+        └── ...
 ```
 
 **Keterangan:**
-- `data/`: Menyimpan seluruh data dalam format CSV.
-- `model/`: Berisi class objek utama aplikasi.
-- `view/`: Mengatur tampilan aplikasi JavaFX.
-- `controller/`: Mengatur interaksi pengguna.
-- `service/`: Mengelola proses dan logika aplikasi.
-- `exception/`: Menangani kesalahan khusus dalam aplikasi.
+- `data/`: Menyimpan data master dan transaksi dalam format CSV (`jadwal.csv` serta `arsip_jadwal_*.csv` dihasilkan otomatis saat aplikasi berjalan dan dikecualikan dari pelacakan Git melalui `.gitignore`).
+- `model/`: Berisi class entitas utama aplikasi beserta hierarki pewarisannya.
+- `view/`: Mengatur komponen antarmuka pengguna berbasis JavaFX.
+- `controller/`: Menghubungkan interaksi pengguna pada tampilan dengan logika layanan.
+- `service/`: Mengelola logika bisnis, validasi jadwal, penyimpanan CSV, dan pembaruan status otomatis.
+- `exception/`: Menangani pengecualian khusus dalam validasi jadwal dan kapasitas.
 
 ---
 
 ## 5. Data Pengujian
 
-Data yang digunakan dalam SiRuang merupakan data dummy untuk keperluan percobaan dan pengujian fitur aplikasi. Data jadwal perkuliahan yang digunakan sebagai bahan pengujian mengacu pada jadwal mahasiswa FATISDA.
-
-Seluruh data disimpan dalam folder `data/` dan dapat disesuaikan melalui file CSV berikut:
+Data yang digunakan dalam SiRuang merupakan data simulasi untuk keperluan pengujian fitur aplikasi. Data jadwal perkuliahan mengacu pada jadwal perkuliahan mahasiswa **Informatika** dan **Sains Data** di FATISDA UNS.
 
 | File CSV | Fungsi |
 |---|---|
-| `users.csv` | Menyimpan data akun mahasiswa, dosen, dan admin. |
-| `ruangan.csv` | Menyimpan data ruangan dan kapasitasnya. |
-| `jadwal_tetap.csv` | Menyimpan data jadwal perkuliahan tetap. |
-| `jadwal.csv` | Menyimpan jadwal aktif dan transaksi peminjaman. |
+| `users.csv` | Menyimpan data akun mahasiswa, dosen, dan admin beserta hash kata sandi. |
+| `ruangan.csv` | Menyimpan data kode, nama, jenis, kapasitas, dan fasilitas ruangan. |
+| `jadwal_tetap.csv` | Menyimpan template jadwal perkuliahan tetap per program studi. |
+| `jadwal.csv` | Menyimpan jadwal aktif dan transaksi peminjaman (*auto-generated* dari `jadwal_tetap.csv` jika belum tersedia). |
 
-**Cara mengganti data:**
-1. Buka folder `data/`.
-2. Pilih file CSV yang ingin diubah.
-3. Sesuaikan isi data tanpa mengubah struktur kolom.
-4. Jika mengubah jadwal tetap, lakukan generate ulang melalui akun Admin agar jadwal aktif diperbarui.
-
-**Catatan:** Sebaiknya buat salinan file sebelum mengganti data percobaan.
+**Cara menyesuaikan data:**
+1. Perubahan data ruangan, pengguna, dan jadwal tetap dapat dilakukan langsung melalui menu **Daftar Ruangan**, **Kelola Pengguna**, dan **Kelola Jadwal** pada akun Admin, atau dengan mengedit file CSV terkait di folder `data/`.
+2. Jika mengubah `jadwal_tetap.csv` secara manual, hapus `data/jadwal.csv` (dalam kondisi aplikasi tertutup) atau gunakan fitur **Generate Semester Baru** pada akun Admin agar jadwal aktif diperbarui.
 
 ---
 
 ## 6. Data Ruangan
 
-Terdapat 11 ruangan yang digunakan sebagai data percobaan aplikasi, terdiri dari:
+Terdapat **15 ruangan** yang terdaftar pada data pengujian aplikasi, terdiri dari:
 
-- **Ruang Kelas:** B4-10, B4-11, B4-12, Pasca 1301, Pasca 1302, Pasca 1304, dan Pasca 1312.
-- **Lab Komputer:** B.4.04, B.4.05, UPT TIK Lt 3, dan UPT TIK Lt 4.
-
-Kapasitas maksimal setiap ruangan adalah 40 orang.
+- **Ruang Kelas (10 ruangan, kapasitas 40 orang, fasilitas *Interactive Flat Panel (IFP), AC, Papan Tulis*):**
+  B4-10, B4-11, B4-12, Pasca 1301, Pasca 1302, Pasca 1304, Pasca 1312, Pasca 01, Pasca 02, dan R. 5402(FT).
+- **Lab Komputer (5 ruangan):**
+  - `B.4.04` — Lab. Dasar Informatika 1 (kapasitas 40 orang)
+  - `B.4.05` — Lab. Dasar Informatika 2 (kapasitas 40 orang)
+  - `UPT TIK Lt 3` — Lab. UPT TIK Lantai 3 (kapasitas 80 orang)
+  - `UPT TIK Lt 4` — Lab. UPT TIK Lantai 4 (kapasitas 80 orang)
+  - `LAB 2 UPT TIK` — Lab. 2 UPT TIK Lantai 2 (kapasitas 35 orang)
 
 ---
 
 ## 7. Akun Demo
 
-Berikut akun yang dapat digunakan untuk pengujian aplikasi:
+Berikut akun yang dapat digunakan untuk pengujian aplikasi (kata sandi disimpan dalam format hash SHA-256 pada `data/users.csv`):
 
-| Role | ID Pengguna | Password |
+| Role | ID Pengguna | Password Default |
 |---|---|---|
-| Admin | ADM01 | admin123 |
-| Dosen | DSN01–DSN19 | dosen123 |
-| Dosen | TEAM_TEACHING | dosen123 |
-| Mahasiswa | Sesuai NIM di `users.csv` | mhs123 |
-
-Akun dan password tersebut merupakan data dummy yang tersimpan dalam `users.csv`.
+| Admin | `ADM01` | `admin123` |
+| Dosen | DSN01 | `dosen123` |
+| Dosen (Tim) | `TEAM_TEACHING` | `dosen123` |
+| Mahasiswa | MHS01 | `mhs123` |
 
 ---
 
@@ -165,9 +167,8 @@ Akun dan password tersebut merupakan data dummy yang tersimpan dalam `users.csv`
 ### Persiapan
 Pastikan perangkat sudah memiliki:
 - JDK versi 17 atau 21.
-- Visual Studio Code.
-- Extension Java pada VS Code.
-- JavaFX SDK.
+- Visual Studio Code beserta Extension Pack for Java.
+- JavaFX SDK (versi 17 atau 21).
 
 ### Konfigurasi JavaFX
 
@@ -188,14 +189,13 @@ Buka atau buat file `.vscode/launch.json`, kemudian tambahkan konfigurasi beriku
 }
 ```
 
-Ganti `C:/javafx-sdk/lib` sesuai lokasi JavaFX SDK pada perangkat masing-masing.
+Sesuaikan `C:/javafx-sdk/lib` dengan lokasi direktori `lib` JavaFX SDK pada perangkat masing-masing.
 
 ### Langkah Menjalankan
-1. Buka folder proyek SiRuang di VS Code.
-2. Pastikan JavaFX SDK sudah dikonfigurasi.
-3. Buka file `src/Main.java`.
-4. Jalankan program menggunakan tombol **Run**.
-5. Login menggunakan akun demo yang tersedia.
+1. Buka folder proyek `SiRuang` di Visual Studio Code.
+2. Pastikan konfigurasi `vmArgs` pada `.vscode/launch.json` sudah mengarah ke folder `lib` JavaFX SDK.
+3. Buka file `src/Main.java` lalu jalankan program menggunakan tombol **Run**.
+4. Login menggunakan salah satu akun demo pada tabel di atas.
 
 ---
 
@@ -210,16 +210,10 @@ Jadwal awal menggunakan data simulasi Semester Ganjil 2026 dengan periode beriku
 | Tanggal Selesai | 31 Desember 2026 |
 | Jumlah Pekan | 16 pekan |
 
-Jadwal aktif disimpan dalam `jadwal.csv`. Ketika admin membuat jadwal semester baru, jadwal sebelumnya akan diarsipkan menggunakan format nama `arsip_jadwal_<timestamp>.csv`.
+Jadwal aktif disimpan dalam `data/jadwal.csv`. Ketika admin menjalankan fitur **Generate Semester Baru**, jadwal sebelumnya akan otomatis dicadangkan menggunakan format nama `arsip_jadwal_<timestamp>.csv`.
 
 ---
 
-## 10. Penutup
+## 10. Catatan & Penutup
 
-SiRuang dikembangkan sebagai solusi untuk membantu pengelolaan jadwal dan peminjaman ruangan di lingkungan FATISDA. Dengan fitur validasi otomatis, pembagian hak akses, pencarian ruangan, dan pembaruan status jadwal, aplikasi ini diharapkan dapat membuat proses pengelolaan ruangan menjadi lebih mudah, terstruktur, dan efisien.
-
----
-
-**SiRuang – Sistem Manajemen Peminjaman Ruangan Kampus FATISDA**
-
-*Proyek Pemrograman Berorientasi Objek (PBO).*
+SiRuang dikembangkan sebagai proyek mata kuliah **Pemrograman Berorientasi Objek (PBO)** untuk mempermudah pengelolaan jadwal dan peminjaman ruangan di lingkungan FATISDA UNS. Karena masih menggunakan penyimpanan CSV lokal berbasis memori, aplikasi ini ditujukan untuk simulasi, presentasi, atau penggunaan pada satu komputer layanan terpusat (*kiosk*).
