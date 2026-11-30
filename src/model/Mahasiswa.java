@@ -1,5 +1,4 @@
 package model;
-
 /**
  * Mahasiswa: maksimal 12 jam per peminjaman (mendukung kegiatan BEM/HIMA
  * seharian penuh), pengajuan menunggu persetujuan admin.

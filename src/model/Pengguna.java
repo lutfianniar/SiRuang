@@ -5,14 +5,6 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 
-/**
- * Abstraksi pengguna aplikasi. Peran (dosen, mahasiswa, admin) menentukan
- * batas durasi peminjaman dan status awal sebuah pengajuan. Program studi
- * ({@code prodi}) menentukan jadwal kuliah tetap mana yang boleh dipindahkan.
- *
- * <p>Password tidak pernah disimpan sebagai teks biasa: atribut {@code password}
- * berisi hash SHA-256 dalam heksadesimal (64 karakter).
- */
 public abstract class Pengguna {
 
     /** Panjang hash SHA-256 dalam heksadesimal. */
@@ -23,11 +15,6 @@ public abstract class Pengguna {
     private String password; // hash SHA-256 (hex, 64 karakter)
     private String prodi;
 
-    /**
-     * @param password hash SHA-256 heksadesimal (gunakan {@link #hashSha256(String)}
-     *                 untuk membuatnya dari teks biasa)
-     * @param prodi    program studi; {@code null} atau kosong menjadi "-"
-     */
     public Pengguna(String idPengguna, String nama, String password, String prodi) {
         this.idPengguna = idPengguna;
         this.nama = nama;
@@ -60,7 +47,7 @@ public abstract class Pengguna {
         return password;
     }
 
-    /** Mengganti hash password (hasil {@link #hashSha256(String)}). */
+    /** Mengganti hash password */
     public void setPasswordHash(String hash) {
         this.password = hash;
     }

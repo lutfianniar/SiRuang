@@ -125,7 +125,7 @@ public class FileHandler {
 
                 switch (jenis) {
                     case "KELAS":
-                        String fasilitasKelas = "true".equalsIgnoreCase(atribut) ? "Interactive Flat Panel (IFP)"
+                        String fasilitasKelas = "true".equalsIgnoreCase(atribut) ? "Interactive Flat Panel"
                                 : ("false".equalsIgnoreCase(atribut) ? "-" : atribut);
                         hasil.add(new RuangKelas(kode, nama, kapasitas, fasilitasKelas));
                         break;
