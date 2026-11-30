@@ -1,5 +1,9 @@
 package model;
 
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.util.Locale;
+
 /**
  * Abstraksi sebuah ruangan yang dapat dijadwalkan.
  * Subclass menentukan jenis ruangan dan detail fasilitasnya.
@@ -40,6 +44,40 @@ public abstract class Ruangan {
         this.kapasitas = kapasitas;
     }
 
+    /** Apakah ruangan ini hanya boleh digunakan pada hari Rabu. */
+    public boolean hanyaBolehRabu() {
+        return "R5402".equals(kodeNormalisasi());
+    }
+
+    /** Apakah peminjaman ruangan ini memerlukan izin Satpam. */
+    public boolean perluIzinSatpam() {
+        return "LAB2UPTTIK".equals(kodeNormalisasi());
+    }
+
+    /** Ruangan yang memerlukan izin Satpam tidak dapat dipinjam melalui aplikasi. */
+    public boolean bolehDipinjam() {
+        return !perluIzinSatpam();
+    }
+
+    private String kodeNormalisasi() {
+        return kodeRuang == null ? ""
+                : kodeRuang.replaceAll("[^A-Za-z0-9]", "").toUpperCase(Locale.ROOT);
+    }
+
+    /** Memeriksa apakah ruangan boleh digunakan pada tanggal yang dipilih. */
+    public boolean bolehDigunakanPada(LocalDate tanggal) {
+        return !hanyaBolehRabu()
+                || (tanggal != null && tanggal.getDayOfWeek() == DayOfWeek.WEDNESDAY);
+    }
+
+    /** Keterangan operasional untuk ditampilkan pada kartu dan pilihan ruangan. */
+    public String getKeteranganOperasional() {
+        if (perluIzinSatpam()) {
+            return "Peminjaman memerlukan izin Satpam";
+        }
+        return hanyaBolehRabu() ? "Khusus penggunaan hari Rabu" : "";
+    }
+
     /** Jenis ruangan: "KELAS", "LAB", atau "RAPAT". */
     public abstract String getJenisRuangan();
 
@@ -48,6 +86,8 @@ public abstract class Ruangan {
 
     @Override
     public String toString() {
-        return kodeRuang + " - " + namaRuang + " (Kapasitas: " + kapasitas + ")";
+        String keterangan = perluIzinSatpam() ? " · Perlu izin Satpam"
+                : (hanyaBolehRabu() ? " · Khusus hari Rabu" : "");
+        return kodeRuang + " - " + namaRuang + " (Kapasitas: " + kapasitas + ")" + keterangan;
     }
 }
