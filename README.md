@@ -197,6 +197,7 @@ Buka atau buat file `.vscode/launch.json`, kemudian tambahkan konfigurasi beriku
         }
     ]
 }
+```
 
 Sesuaikan `C:/javafx-sdk/lib` dengan lokasi direktori `lib` JavaFX SDK pada perangkat masing-masing.
 
