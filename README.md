@@ -60,9 +60,6 @@ Aplikasi menggunakan penyimpanan lokal berbasis CSV sehingga tidak memerlukan in
 | Multithreading | Memperbarui status jadwal secara otomatis melalui `StatusUpdaterTask`. |
 
 ---
-
-## 4. Struktur Direktori
-
 ## 4. Struktur Direktori
 ```text
 SiRuang/
@@ -118,6 +115,7 @@ SiRuang/
 │   └── Main.java
 ├── .gitignore
 └── README.md
+```
 
 **Keterangan:**
 - `data/`: Menyimpan data master dan transaksi dalam format CSV (`jadwal.csv` serta `arsip_jadwal_*.csv` dihasilkan otomatis saat aplikasi berjalan dan dikecualikan dari pelacakan Git melalui `.gitignore`).
@@ -199,7 +197,6 @@ Buka atau buat file `.vscode/launch.json`, kemudian tambahkan konfigurasi beriku
         }
     ]
 }
-```
 
 Sesuaikan `C:/javafx-sdk/lib` dengan lokasi direktori `lib` JavaFX SDK pada perangkat masing-masing.
 
